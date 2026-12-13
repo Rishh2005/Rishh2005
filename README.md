@@ -18,7 +18,7 @@ Passionate AI developer and technology enthusiast with a strong foundation in ma
 - 🌙 Fun fact: Night owl who believes the best code is written after midnight!
 - 💪 Motto: "Turning Coffee into Code and Data into Intelligence"
 
-## 💻 Tech Stack
+## 💻 Tech Stack  
 
 ### 🛠 Programming Languages
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
