@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { Magnetic } from './MagneticButton';
 import { PROFILE } from '../data/profileData';
 
 const NAV_ITEMS = [
-  { label: 'About', href: '#about' },
-  { label: 'Stack', href: '#stack' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#projects' },
+  { label: 'Toolkit', href: '#stack' },
+  { label: 'Education', href: '#education' },
   { label: 'Graphs', href: '#activity' },
 ];
 
@@ -13,13 +15,14 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#1E2E25] bg-[#080B09]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-[#1E2E25] bg-[#080B09]/88 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-6 lg:px-8">
         <a
           href="#top"
-          className="font-display text-lg font-semibold tracking-tight text-[#E6EFEA] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8FC7A9] rounded"
+          data-cursor="Top"
+          className="font-display text-lg font-extrabold tracking-tight text-[#E6EFEA] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8FC7A9] rounded"
         >
-          {PROFILE.name}
+          RJ<span className="text-[#8FC7A9]">.</span>
         </a>
 
         <nav
@@ -30,7 +33,7 @@ export function Header() {
             <a
               key={item.href}
               href={item.href}
-              className="whitespace-nowrap shrink-0 transition-colors hover:text-[#E6EFEA] hover:underline underline-offset-8 decoration-[#4E9A74] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8FC7A9] rounded"
+              className="whitespace-nowrap shrink-0 transition-colors hover:text-[#E6EFEA] hover:underline underline-offset-8 decoration-[#8FC7A9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8FC7A9] rounded"
             >
               {item.label}
             </a>
@@ -38,12 +41,15 @@ export function Header() {
         </nav>
 
         <div className="hidden md:flex items-center shrink-0">
-          <a
-            href={`mailto:${PROFILE.email}`}
-            className="inline-flex min-h-[40px] items-center justify-center rounded-lg bg-[#4E9A74] px-4 py-2 text-sm font-semibold text-[#060C08] whitespace-nowrap shrink-0 transition-colors hover:bg-[#8FC7A9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8FC7A9] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080B09]"
-          >
-            Say Hi
-          </a>
+          <Magnetic strength={0.2}>
+            <a
+              href={`mailto:${PROFILE.email}`}
+              data-cursor="Email"
+              className="btn-offset inline-flex min-h-[40px] items-center justify-center rounded-lg border border-[#4E9A74] bg-[#4E9A74] px-4 py-2 text-sm font-semibold text-[#060C08] whitespace-nowrap shrink-0 hover:bg-[#8FC7A9] hover:border-[#8FC7A9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8FC7A9]"
+            >
+              Let’s talk
+            </a>
+          </Magnetic>
         </div>
 
         <button
@@ -75,7 +81,7 @@ export function Header() {
               onClick={() => setMenuOpen(false)}
               className="mt-3 inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#4E9A74] px-4 py-2 text-sm font-semibold text-[#060C08] whitespace-nowrap"
             >
-              Say Hi
+              Let’s talk
             </a>
           </nav>
         </div>

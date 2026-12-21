@@ -12,10 +12,19 @@ export interface SocialLink {
   url: string;
 }
 
-export interface FocusItem {
-  number: string;
+export interface ExperienceItem {
+  date: string;
+  role: string;
+  company: string;
+  highlights: string[];
+}
+
+export interface FeaturedProject {
+  category: string;
   title: string;
   description: string;
+  tags: string[];
+  url: string;
 }
 
 export interface StatCardAsset {
@@ -29,48 +38,75 @@ export interface StatCardAsset {
 export const PROFILE = {
   name: 'Rishabh Jain',
   username: 'Rishh2005',
-  role: 'AI & Full-Stack Developer',
+  role: 'AI & ML engineering student · Full-stack builder',
   location: 'Delhi, India',
   email: 'omgrishh@gmail.com',
+  phone: '+91 93113 08751',
   githubUrl: 'https://github.com/Rishh2005',
-  bio: 'I build machine learning projects and full-stack web apps — mostly trying to turn messy models and ideas into things people can actually use.',
+  bio: 'I’m Rishabh Jain — building GenAI workflows, computer vision tools, and full-stack web products designed to hold up outside notebooks.',
   funFact: 'Most of my best commits happen after midnight.',
-  profileViewsBadgeUrl:
-    'https://komarev.com/ghpvc/?username=Rishh2005&label=views&color=2E5A44&style=flat-square',
 };
 
-export const FOCUS_ITEMS: FocusItem[] = [
+export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
-    number: '01',
-    title: 'Currently Focused On',
-    description:
-      'Deep learning, computer vision, natural language processing, and generative AI projects.',
+    date: 'Jul — Aug 2025',
+    role: 'AI & Sustainability Intern',
+    company: '1M1B — 1 Million for 1 Billion',
+    highlights: [
+      'Architected data-driven solutions for sustainability challenges, improving waste tracking and data accuracy.',
+      'Built Tableau dashboards for environmental metrics and operational decisions.',
+      'Presented solutions to global industry leaders and cross-functional teams.',
+    ],
   },
   {
-    number: '02',
-    title: 'Learning Right Now',
-    description:
-      'Stronger ML architectures, cloud deployment workflows, and practical system design.',
-  },
-  {
-    number: '03',
-    title: 'Open To',
-    description:
-      'Interesting AI builds, open-source contributions, and late-night hackathons.',
-  },
-  {
-    number: '04',
-    title: 'Working Style',
-    description:
-      'Night owl who prefers shipping clean, working code over hype.',
+    date: 'Jun — Jul 2025',
+    role: 'Web Developer Intern',
+    company: 'BOOST STAR Experts',
+    highlights: [
+      'Engineered and launched responsive, client-facing applications with the MERN stack for scalable business platforms.',
+      'Translated stakeholder needs and requirement-gap analysis into clear technical specifications.',
+    ],
   },
 ];
 
-export const QUICK_HIGHLIGHTS = [
-  'Open to collaborate',
-  'AI & ML builds',
-  'Open source',
-  'Hackathons',
+export const FEATURED_PROJECTS: FeaturedProject[] = [
+  {
+    category: 'AI industrial platform',
+    title: 'Eco Track',
+    description:
+      'End-to-end mining-sector platform monitoring environmental impact and occupational safety with automated ML hazard alerts.',
+    tags: ['React.js', 'Python / Flask', 'ML / SQLite'],
+    url: 'https://github.com/Rishh2005/Eco-Track',
+  },
+  {
+    category: 'Analytics engine',
+    title: 'CompostIQ',
+    description:
+      'Intelligent analysis of decomposition-efficiency metrics with practical recommendations for municipal waste optimization.',
+    tags: ['Python', 'Machine Learning', 'Tableau'],
+    url: 'https://github.com/Rishh2005/CompostIQ',
+  },
+  {
+    category: 'Computer vision & AI',
+    title: 'HealthConnect',
+    description:
+      'Neural-network disease prediction paired with OpenCV and MediaPipe vision tools for wellness and biomechanics tracking.',
+    tags: ['TensorFlow', 'Deep Learning', 'OpenCV', 'MediaPipe'],
+    url: 'https://github.com/Rishh2005/Healthconnect',
+  },
+];
+
+export const EDUCATION = {
+  degree: 'Bachelor of Technology in Computer Science',
+  detail: 'Specialization in AI, Machine Learning & Deep Learning · Moradabad, Uttar Pradesh',
+  period: '2023 — 2027 · Pursuing',
+};
+
+export const CERTIFICATIONS = [
+  'Generative AI — Microsoft / LinkedIn & Google Gen AI Academy',
+  'Neural Networks & Machine Learning — IBM',
+  'Python Essentials 1 & 2 — Cisco',
+  'Infosys Foundation Certifications',
 ];
 
 export const SOCIAL_LINKS: SocialLink[] = [
@@ -98,54 +134,69 @@ export const SOCIAL_LINKS: SocialLink[] = [
 
 export const STACK_CATEGORIES: StackCategory[] = [
   {
-    id: 'languages',
-    label: 'Languages',
-    title: 'Languages',
-    summary: 'Systems, scripting, statistical computing, and web runtimes.',
-    items: ['Python', 'JavaScript', 'Java', 'C++', 'C', 'R'],
-  },
-  {
     id: 'ai-ml',
     label: 'AI / ML',
-    title: 'AI & ML',
-    summary: 'Model training, classical learning, numerical analysis, and notebooks.',
+    title: 'AI, ML & Data',
+    summary: 'LLMs, agentic pipelines, vision tools, and classical modeling.',
     items: [
+      'Python',
       'PyTorch',
       'TensorFlow',
+      'LangGraph',
+      'LangChain',
+      'OpenCV',
+      'MediaPipe',
       'scikit-learn',
       'NumPy',
       'Pandas',
-      'Matplotlib',
-      'Jupyter',
     ],
   },
   {
-    id: 'web',
-    label: 'Web & UI',
-    title: 'Web & UI',
-    summary: 'Web backends, markup, styling, and Python desktop toolkits.',
-    items: ['Django', 'Flask', 'HTML5', 'CSS3', 'PyQt', 'Tkinter'],
+    id: 'languages',
+    label: 'Languages',
+    title: 'Languages & Web',
+    summary: 'Full-stack frameworks, REST APIs, and systems languages.',
+    items: [
+      'JavaScript',
+      'Java',
+      'C++',
+      'C',
+      'R',
+      'Django',
+      'Flask',
+      'HTML5',
+      'CSS3',
+      'Tailwind CSS',
+    ],
   },
   {
     id: 'databases',
     label: 'Databases',
-    title: 'Databases',
-    summary: 'Relational storage engines for production apps and local builds.',
-    items: ['PostgreSQL', 'MySQL', 'SQLite', 'Oracle'],
+    title: 'Databases & Cloud',
+    summary: 'Storage engines, cloud platforms, and deployment basics.',
+    items: [
+      'PostgreSQL',
+      'MySQL',
+      'SQLite',
+      'Oracle',
+      'Google Cloud',
+      'Firebase',
+      'Docker',
+    ],
   },
   {
-    id: 'cloud',
-    label: 'Cloud & Tools',
-    title: 'Cloud & Tools',
-    summary: 'Deployment platforms, version control, editors, and design.',
-    items: ['Google Cloud', 'Firebase', 'Git', 'VS Code', 'Figma'],
-  },
-  {
-    id: 'game',
-    label: 'Game Dev',
-    title: 'Game Dev',
-    summary: '2D and 3D interactive graphics engines in Python.',
-    items: ['Pygame', 'Panda3D'],
+    id: 'tools',
+    label: 'Tools',
+    title: 'Workflow & Leadership',
+    summary: 'Day-to-day tooling, design, and shipping under deadlines.',
+    items: [
+      'Git & GitHub',
+      'Postman',
+      'Tableau',
+      'Figma',
+      'VS Code',
+      'Pygame & Panda3D',
+    ],
   },
 ];
 
