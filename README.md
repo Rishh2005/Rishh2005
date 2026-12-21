@@ -1,135 +1,147 @@
-# Hi, I am Rishabh Jain
-### Artificial Intelligence Learner & Full-Stack Engineer | Delhi, India 🌏
+<div align="center">
 
-[![Profile Views](https://komarev.com/ghpvc/?username=Rishh2005&color=0891b2&style=flat-square)](https://github.com/Rishh2005)
+<h1>Rishabh Jain</h1>
 
----
+<p>
+  <strong>AI &amp; Full-Stack Developer</strong> &nbsp;·&nbsp; Delhi, India
+</p>
 
-## 🚀 About Me
-Passionate AI developer and technology enthusiast with a strong foundation in machine learning and full-stack development. I specialize in creating innovati solutions that bridge the gap between complex algorithms and real-world applications.
-<img align="right" alt="Coding" width="400" src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExOTVxZjVwcDFvZnJ3aWUxa2E3OGoxcHl1YnlycGFnMDVyejdxZmVtZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/EOmYN5kVP3W2Lyn6dx/giphy.gif"/>
+<p>
+  <a href="https://github.com/Rishh2005">GitHub</a> &nbsp;/&nbsp;
+  <a href="https://www.linkedin.com/in/rishabh-jain-625955293/">LinkedIn</a> &nbsp;/&nbsp;
+  <a href="https://www.hackerrank.com/profile/rishabhjain1175">HackerRank</a> &nbsp;/&nbsp;
+  <a href="https://www.instagram.com/rishh.hehe/">Instagram</a> &nbsp;/&nbsp;
+  <a href="mailto:omgrishh@gmail.com">omgrishh@gmail.com</a>
+</p>
 
-- 🔭 Currently working on cutting-edge AI/ML projects and full-stack applications
-- 🌱 Expanding my knowledge in: Advanced ML Architectures, Cloud Computing & System Design
-- 💡 Interested in: Deep Learning, Computer Vision, NLP & Generative AI
-- 🤝 Open to collaborate on: Innovative AI projects, open-source initiatives & hackathons
-- 📧 Reach me at: [omgrishhgmail.com](mailto:omgrishh@gmail.com)
-- 🌙 Fun fact: Night owl who believes the best code is written after midnight!
-- 💪 Motto: "Turning Coffee into Code and Data into Intelligence"
+<p>
+  <img src="https://komarev.com/ghpvc/?username=Rishh2005&label=views&color=2E5A44&style=flat-square" alt="Profile views" />
+</p>
 
-## 💻 Tech Stack  
-
-### 🛠 Programming Languages
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Java](https://img.shields.io/badge/Java-007396?style=for-the-badge&logo=java&logoColor=white)
-![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
-![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)
-![R](https://img.shields.io/badge/R-276DC3?style=for-the-badge&logo=r&logoColor=white)
-
-### 🧠 AI/ML & Data Science
-![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-0A84C1?style=for-the-badge&logo=python&logoColor=white)
-![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
-
-### 🌐 Web Development
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
-![Tkinter](https://img.shields.io/badge/Tkinter-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![PyQt](https://img.shields.io/badge/PyQt-41CD52?style=for-the-badge&logo=qt&logoColor=white)
-
-### 🗄️ Database Technologies
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=for-the-badge&logo=postgresql&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
-![Oracle](https://img.shields.io/badge/Oracle-F80000?style=for-the-badge&logo=oracle&logoColor=white)
-
-### ☁️ Cloud & Development Tools
-![Google Cloud](https://img.shields.io/badge/Google_Cloud-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
-![VS Code](https://img.shields.io/badge/VS_Code-0078D4?style=for-the-badge&logo=visual%20studio%20code&logoColor=white)
-![Figma](https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-
-### 🎮 Game Development
-![Panda3D](https://img.shields.io/badge/Panda3D-003B57?style=for-the-badge&logo=panda3d&logoColor=white)
-![Pygame](https://img.shields.io/badge/Pygame-003B57?style=for-the-badge&logo=python&logoColor=white)
-
-## 📈 Quick Stats
-- 💼 Open to Work & Collaboration
-- 🌟 Active Open Source Contributor
-- 📚 Continuous Learner
-- 🤝 Community Contributor
-
-## 🌐 Connect With Me
-
-<div align="left">
-  <a href="https://github.com/Rishh2005" target="_blank">
-    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-  </a>
-  <a href="https://www.linkedin.com/in/rishabh-jain-625955293/" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>
-  <a href="http://www.instagram.com/rishh.hehe/" target="_blank">
-    <img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" />
-  </a>
-  <a href="https://www.hackerrank.com/profile/rishabhjain1175" target="_blank">
-    <img src="https://img.shields.io/badge/HackerRank-2EC866?style=for-the-badge&logo=hackerrank&logoColor=white" alt="HackerRank" />
-  </a>
 </div>
 
 ---
-## 📊 GitHub Statistics
 
-  <div align="center">
+I build machine learning projects and full-stack web apps — mostly trying to turn messy models and ideas into things people can actually use.
 
-<!-- 🔹 GitHub Language Stats -->
-<a href="https://github.com/Rishh2005">
-  <img 
-    src="https://github-readme-stats.vercel.app/api/top-langs/?username=Rishh2005&theme=tokyonight&langs_count=10&layout=compact&title_color=00BFFF&text_color=FFFFFF&icon_color=00BFFF&bg_color=0D1117&hide_border=true&border_radius=12" 
-    alt="Most Used Languages" 
-    width="600"
-  />
-</a>
+- **Currently focused on:** deep learning, computer vision, NLP, and generative AI
+- **Learning right now:** better ML architectures, cloud deployment, and system design
+- **Open to:** interesting AI builds, open-source work, and hackathons
+- **Side note:** most of my best commits happen after midnight
 
 ---
 
-<!-- 🔹 GitHub Stats -->
-<a href="https://github.com/Rishh2005">
-  <img 
-    src="https://github-readme-stats.vercel.app/api?username=Rishh2005&show_icons=true&count_private=true&title_color=00BFFF&text_color=FFFFFF&icon_color=00BFFF&bg_color=0D1117&hide_border=true&border_radius=12&custom_title=Rishh2005's%20GitHub%20Stats" 
-    alt="GitHub Stats" 
-    width="600"
-  />
-</a>
+### Tech Stack
+
+<table>
+  <tr>
+    <td><strong>Languages</strong></td>
+    <td>
+      <img src="https://img.shields.io/badge/Python-0E1511?style=flat-square&logo=python&logoColor=8FC7A9" alt="Python" />
+      <img src="https://img.shields.io/badge/JavaScript-0E1511?style=flat-square&logo=javascript&logoColor=8FC7A9" alt="JavaScript" />
+      <img src="https://img.shields.io/badge/Java-0E1511?style=flat-square&logo=openjdk&logoColor=8FC7A9" alt="Java" />
+      <img src="https://img.shields.io/badge/C++-0E1511?style=flat-square&logo=cplusplus&logoColor=8FC7A9" alt="C++" />
+      <img src="https://img.shields.io/badge/C-0E1511?style=flat-square&logo=c&logoColor=8FC7A9" alt="C" />
+      <img src="https://img.shields.io/badge/R-0E1511?style=flat-square&logo=r&logoColor=8FC7A9" alt="R" />
+    </td>
+  </tr>
+  <tr>
+    <td><strong>AI / ML</strong></td>
+    <td>
+      <img src="https://img.shields.io/badge/PyTorch-0E1511?style=flat-square&logo=pytorch&logoColor=8FC7A9" alt="PyTorch" />
+      <img src="https://img.shields.io/badge/TensorFlow-0E1511?style=flat-square&logo=tensorflow&logoColor=8FC7A9" alt="TensorFlow" />
+      <img src="https://img.shields.io/badge/scikit--learn-0E1511?style=flat-square&logo=scikitlearn&logoColor=8FC7A9" alt="scikit-learn" />
+      <img src="https://img.shields.io/badge/NumPy-0E1511?style=flat-square&logo=numpy&logoColor=8FC7A9" alt="NumPy" />
+      <img src="https://img.shields.io/badge/Pandas-0E1511?style=flat-square&logo=pandas&logoColor=8FC7A9" alt="Pandas" />
+      <img src="https://img.shields.io/badge/Matplotlib-0E1511?style=flat-square&logo=plotly&logoColor=8FC7A9" alt="Matplotlib" />
+      <img src="https://img.shields.io/badge/Jupyter-0E1511?style=flat-square&logo=jupyter&logoColor=8FC7A9" alt="Jupyter" />
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Web &amp; UI</strong></td>
+    <td>
+      <img src="https://img.shields.io/badge/Django-0E1511?style=flat-square&logo=django&logoColor=8FC7A9" alt="Django" />
+      <img src="https://img.shields.io/badge/Flask-0E1511?style=flat-square&logo=flask&logoColor=8FC7A9" alt="Flask" />
+      <img src="https://img.shields.io/badge/HTML5-0E1511?style=flat-square&logo=html5&logoColor=8FC7A9" alt="HTML5" />
+      <img src="https://img.shields.io/badge/CSS3-0E1511?style=flat-square&logo=css&logoColor=8FC7A9" alt="CSS3" />
+      <img src="https://img.shields.io/badge/PyQt-0E1511?style=flat-square&logo=qt&logoColor=8FC7A9" alt="PyQt" />
+      <img src="https://img.shields.io/badge/Tkinter-0E1511?style=flat-square&logo=python&logoColor=8FC7A9" alt="Tkinter" />
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Databases</strong></td>
+    <td>
+      <img src="https://img.shields.io/badge/PostgreSQL-0E1511?style=flat-square&logo=postgresql&logoColor=8FC7A9" alt="PostgreSQL" />
+      <img src="https://img.shields.io/badge/MySQL-0E1511?style=flat-square&logo=mysql&logoColor=8FC7A9" alt="MySQL" />
+      <img src="https://img.shields.io/badge/SQLite-0E1511?style=flat-square&logo=sqlite&logoColor=8FC7A9" alt="SQLite" />
+      <img src="https://img.shields.io/badge/Oracle-0E1511?style=flat-square" alt="Oracle" />
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Cloud &amp; Tools</strong></td>
+    <td>
+      <img src="https://img.shields.io/badge/Google_Cloud-0E1511?style=flat-square&logo=googlecloud&logoColor=8FC7A9" alt="Google Cloud" />
+      <img src="https://img.shields.io/badge/Firebase-0E1511?style=flat-square&logo=firebase&logoColor=8FC7A9" alt="Firebase" />
+      <img src="https://img.shields.io/badge/Git-0E1511?style=flat-square&logo=git&logoColor=8FC7A9" alt="Git" />
+      <img src="https://img.shields.io/badge/VS_Code-0E1511?style=flat-square" alt="VS Code" />
+      <img src="https://img.shields.io/badge/Figma-0E1511?style=flat-square&logo=figma&logoColor=8FC7A9" alt="Figma" />
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Game Dev</strong></td>
+    <td>
+      <img src="https://img.shields.io/badge/Pygame-0E1511?style=flat-square&logo=python&logoColor=8FC7A9" alt="Pygame" />
+      <img src="https://img.shields.io/badge/Panda3D-0E1511?style=flat-square&logo=opengl&logoColor=8FC7A9" alt="Panda3D" />
+    </td>
+  </tr>
+</table>
 
 ---
 
-<!-- 🔹 GitHub Streak Stats -->
+### GitHub Activity
+
+<div align="center">
+
 <a href="https://github.com/Rishh2005">
-  <img 
-    src="https://streak-stats.demolab.com?user=Rishh2005&theme=tokyonight&ring=00BFFF&fire=1E90FF&currStreakNum=FFFFFF&currStreakLabel=00BFFF&sideNums=FFFFFF&sideLabels=FFFFFF&dates=FFFFFF&background=0D1117&hide_border=true&border_radius=12" 
-    alt="GitHub Streak Stats" 
-    width="700"
+  <img
+    height="168"
+    src="https://github-readme-stats-fast.vercel.app/api?username=Rishh2005&show_icons=true&count_private=true&include_all_commits=true&bg_color=0B100D&title_color=8FC7A9&text_color=C9D5CE&icon_color=4E9A74&border_color=1E2E25&border_radius=10&custom_title=GitHub%20Overview"
+    alt="Rishabh Jain GitHub Stats"
+  />
+</a>
+&nbsp;
+<a href="https://github.com/Rishh2005">
+  <img
+    height="168"
+    src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=Rishh2005&layout=compact&langs_count=8&bg_color=0B100D&title_color=8FC7A9&text_color=C9D5CE&border_color=1E2E25&border_radius=10&custom_title=Top%20Languages"
+    alt="Most Used Languages"
   />
 </a>
 
----
+<br /><br />
 
-<!-- 🔹 GitHub Activity Graph -->
 <a href="https://github.com/Rishh2005">
-  <img 
-    src="https://github-readme-activity-graph.vercel.app/graph?username=Rishh2005&bg_color=0D1117&color=FFFFFF&line=00BFFF&point=1E90FF&area=true&area_color=1E90FF&hide_border=true&radius=12&line_curve=natural&custom_title=🔥%20Rishabh%20Jain's%20GitHub%20Activity%20Graph" 
-    alt="GitHub Activity Graph" 
+  <img
     width="100%"
+    src="https://streak-stats.demolab.com?user=Rishh2005&background=0B100D&border=1E2E25&stroke=1E2E25&ring=4E9A74&fire=8FC7A9&currStreakNum=E6EFEA&currStreakLabel=8FC7A9&sideNums=E6EFEA&sideLabels=94A89C&dates=687D70&border_radius=10"
+    alt="GitHub Streak Stats"
+  />
+</a>
+
+<br /><br />
+
+<a href="https://github.com/Rishh2005">
+  <img
+    width="100%"
+    src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=Rishh2005&bg_color=0B100D&color=94A89C&line=4E9A74&point=8FC7A9&area=true&area_color=1D3A2B&hide_border=false&border_color=1E2E25&radius=10&line_curve=natural&custom_title=Contribution%20Activity"
+    alt="Rishabh Jain Contribution Activity Graph"
   />
 </a>
 
 </div>
 
+---
+
+<p align="center">
+  If you're building something interesting in AI or want to collaborate on a project, feel free to <a href="mailto:omgrishh@gmail.com">say hi</a>.
+</p>
