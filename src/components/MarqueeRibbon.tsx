@@ -13,7 +13,7 @@ export function MarqueeRibbon() {
 
   return (
     <div
-      className="marquee-shell overflow-hidden border-t border-b border-[#1E2E25] bg-[#0B110E] py-4 select-none"
+      className="marquee-shell overflow-hidden border-t border-b border-[#21262D] bg-[#0B0F14] py-4 select-none"
       aria-hidden="true"
     >
       <div className="marquee-track">
@@ -22,10 +22,10 @@ export function MarqueeRibbon() {
             {repeated.map((text, index) => (
               <span
                 key={`${copy}-${index}`}
-                className="flex items-center gap-8 whitespace-nowrap font-mono text-xs uppercase tracking-[0.14em] text-[#7A9183]"
+                className="flex items-center gap-8 whitespace-nowrap font-mono text-xs uppercase tracking-[0.14em] text-[#8B949E]"
               >
                 <span>{text}</span>
-                <span className="h-1 w-1 rounded-full bg-[#4E9A74]" />
+                <span className="h-1.5 w-1.5 rounded-[2px] bg-[#26A641]" />
               </span>
             ))}
           </div>

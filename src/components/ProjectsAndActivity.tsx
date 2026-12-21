@@ -40,16 +40,16 @@ function ResilientStatImage({ card }: { card: StatCardAsset }) {
         target="_blank"
         rel="noopener noreferrer"
         data-cursor="Open"
-        className="flex min-h-[180px] flex-col items-start justify-between rounded-xl border border-[#1E2E25] bg-[#0E1511] p-6 transition-colors hover:border-[#4E9A74]"
+        className="flex min-h-[180px] flex-col items-start justify-between rounded-xl border border-[#21262D] bg-[#161B22] p-6 transition-colors hover:border-[#26A641]"
       >
         <div className="space-y-2">
-          <BarChart3 className="h-5 w-5 text-[#8FC7A9]" aria-hidden="true" />
-          <h4 className="font-display text-lg font-semibold text-[#E6EFEA]">
+          <BarChart3 className="h-5 w-5 text-[#39D353]" aria-hidden="true" />
+          <h4 className="font-display text-lg font-semibold text-[#E6EDF3]">
             {card.title}
           </h4>
-          <p className="text-sm text-[#7A9183]">{card.subtitle}</p>
+          <p className="text-sm text-[#8B949E]">{card.subtitle}</p>
         </div>
-        <span className="mt-6 inline-flex items-center gap-1 text-xs font-medium text-[#8FC7A9]">
+        <span className="mt-6 inline-flex items-center gap-1 text-xs font-medium text-[#39D353]">
           Open on GitHub
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
         </span>
@@ -64,19 +64,19 @@ function ResilientStatImage({ card }: { card: StatCardAsset }) {
       rel="noopener noreferrer"
       data-cursor="Open"
       onMouseMove={handleSpotlightMove}
-      className="spotlight-card group block overflow-hidden rounded-xl border border-[#1E2E25] bg-[#0E1511] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#4E9A74]"
+      className="spotlight-card group block overflow-hidden rounded-xl border border-[#21262D] bg-[#161B22] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#26A641]"
     >
       <div className="mb-3 flex items-baseline justify-between gap-4">
         <div className="min-w-0">
-          <h4 className="text-sm font-semibold text-[#E6EFEA]">{card.title}</h4>
-          <p className="text-xs text-[#687D70] truncate">{card.subtitle}</p>
+          <h4 className="text-sm font-semibold text-[#E6EDF3]">{card.title}</h4>
+          <p className="text-xs text-[#8B949E] truncate">{card.subtitle}</p>
         </div>
-        <span className="inline-flex items-center gap-1 text-xs text-[#7A9183] group-hover:text-[#8FC7A9] whitespace-nowrap shrink-0">
+        <span className="inline-flex items-center gap-1 text-xs text-[#8B949E] group-hover:text-[#39D353] whitespace-nowrap shrink-0">
           GitHub
           <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
         </span>
       </div>
-      <div className="overflow-hidden rounded-lg bg-[#0B100D]">
+      <div className="overflow-hidden rounded-lg bg-[#0D1117]">
         <img
           src={card.imageUrl}
           alt={card.title}
@@ -128,19 +128,18 @@ export function ProjectsAndActivity({
     <>
       <section
         id="activity"
-        className="mx-auto max-w-6xl border-b border-[#1E2E25] px-6 py-16 lg:px-8 lg:py-24"
+        className="mx-auto max-w-6xl border-b border-[#21262D] px-6 py-16 lg:px-8 lg:py-24"
       >
         <Reveal>
           <div className="max-w-2xl space-y-3">
-            <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#8FC7A9]">
+            <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#39D353]">
               06. Live README Graphs
             </p>
-            <h2 className="font-display text-[clamp(2rem,4.5vw,3.4rem)] font-bold leading-[1.03] tracking-[-0.04em] text-[#E6EFEA]">
+            <h2 className="font-display text-[clamp(2rem,4.5vw,3.4rem)] font-bold leading-[1.03] tracking-[-0.04em] text-[#E6EDF3]">
               Fixed stats &amp; activity graphs.
             </h2>
-            <p className="text-sm leading-relaxed text-[#94A89C]">
-              Powered by the working Cloudflare Worker mirror (replacing the paused
-              Vercel activity graph) and matching dark-emerald stats cards.
+            <p className="text-sm leading-relaxed text-[#8B949E]">
+              Styled in official GitHub dark green shades (<span className="font-mono text-[#C9D1D9]">#0E4429 · #006D32 · #26A641 · #39D353</span>) and served via working endpoints.
             </p>
           </div>
         </Reveal>
@@ -162,12 +161,12 @@ export function ProjectsAndActivity({
 
         {languageShares.length > 0 && (
           <Reveal delayMs={120}>
-            <div className="mt-8 rounded-xl border border-[#1E2E25] bg-[#0E1511] p-6 sm:p-8">
+            <div className="mt-8 rounded-xl border border-[#21262D] bg-[#161B22] p-6 sm:p-8">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="font-display text-lg font-semibold text-[#E6EFEA]">
+                <h3 className="font-display text-lg font-semibold text-[#E6EDF3]">
                   Live Repository Language Breakdown
                 </h3>
-                <p className="text-xs text-[#7A9183]">
+                <p className="text-xs text-[#8B949E]">
                   Computed directly from public non-fork repositories
                 </p>
               </div>
@@ -176,17 +175,17 @@ export function ProjectsAndActivity({
                 {languageShares.map((item) => (
                   <div key={item.language} className="space-y-2">
                     <div className="flex items-baseline justify-between text-sm">
-                      <span className="font-medium text-[#C9D5CE]">
+                      <span className="font-medium text-[#C9D1D9]">
                         {item.language}
                       </span>
-                      <span className="font-mono text-xs text-[#7A9183] tabular-nums">
+                      <span className="font-mono text-xs text-[#8B949E] tabular-nums">
                         {item.percentage}% ({item.count})
                       </span>
                     </div>
                     <svg
                       viewBox="0 0 100 4"
                       preserveAspectRatio="none"
-                      className="h-1.5 w-full overflow-hidden rounded-full bg-[#1E2E25]"
+                      className="h-1.5 w-full overflow-hidden rounded-full bg-[#21262D]"
                       aria-hidden="true"
                     >
                       <rect
@@ -195,7 +194,7 @@ export function ProjectsAndActivity({
                         width={Math.max(4, item.percentage)}
                         height="4"
                         rx="2"
-                        fill="#4E9A74"
+                        fill="#26A641"
                       />
                     </svg>
                   </div>
@@ -210,10 +209,10 @@ export function ProjectsAndActivity({
         <Reveal>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-xl space-y-3">
-              <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#8FC7A9]">
+              <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#39D353]">
                 07. Open Source Feed
               </p>
-              <h2 className="font-display text-3xl font-bold tracking-tight text-[#E6EFEA] sm:text-4xl">
+              <h2 className="font-display text-3xl font-bold tracking-tight text-[#E6EDF3] sm:text-4xl">
                 Latest public repositories.
               </h2>
             </div>
@@ -221,7 +220,7 @@ export function ProjectsAndActivity({
             <div className="flex flex-wrap items-center gap-3">
               <label className="relative flex min-w-[200px] items-center">
                 <Search
-                  className="pointer-events-none absolute left-3 h-4 w-4 text-[#5E7366]"
+                  className="pointer-events-none absolute left-3 h-4 w-4 text-[#6E7681]"
                   aria-hidden="true"
                 />
                 <input
@@ -230,18 +229,18 @@ export function ProjectsAndActivity({
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="Filter repositories..."
                   aria-label="Filter repositories"
-                  className="min-h-[40px] w-full rounded-lg border border-[#1E2E25] bg-[#0E1511] py-2 pr-3 pl-9 text-sm text-[#E6EFEA] placeholder:text-[#5E7366] focus:border-[#4E9A74] focus:outline-none focus:ring-1 focus:ring-[#4E9A74]"
+                  className="min-h-[40px] w-full rounded-lg border border-[#21262D] bg-[#161B22] py-2 pr-3 pl-9 text-sm text-[#E6EDF3] placeholder:text-[#6E7681] focus:border-[#26A641] focus:outline-none focus:ring-1 focus:ring-[#26A641]"
                 />
               </label>
 
-              <div className="flex items-center rounded-lg border border-[#1E2E25] bg-[#0E1511] p-1">
+              <div className="flex items-center rounded-lg border border-[#21262D] bg-[#161B22] p-1">
                 <button
                   type="button"
                   onClick={() => setSortBy('updated')}
                   className={`min-h-[32px] rounded-md px-3 py-1 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
                     sortBy === 'updated'
-                      ? 'bg-[#1E2E25] text-[#E6EFEA]'
-                      : 'text-[#7A9183] hover:text-[#E6EFEA]'
+                      ? 'bg-[#21262D] text-[#E6EDF3]'
+                      : 'text-[#8B949E] hover:text-[#E6EDF3]'
                   }`}
                 >
                   Recent
@@ -251,8 +250,8 @@ export function ProjectsAndActivity({
                   onClick={() => setSortBy('stars')}
                   className={`min-h-[32px] rounded-md px-3 py-1 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
                     sortBy === 'stars'
-                      ? 'bg-[#1E2E25] text-[#E6EFEA]'
-                      : 'text-[#7A9183] hover:text-[#E6EFEA]'
+                      ? 'bg-[#21262D] text-[#E6EDF3]'
+                      : 'text-[#8B949E] hover:text-[#E6EDF3]'
                   }`}
                 >
                   Stars
@@ -265,8 +264,8 @@ export function ProjectsAndActivity({
                 aria-pressed={showForks}
                 className={`min-h-[40px] rounded-lg border px-3 py-2 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
                   showForks
-                    ? 'border-[#4E9A74] bg-[#4E9A74]/15 text-[#8FC7A9]'
-                    : 'border-[#1E2E25] bg-[#0E1511] text-[#94A89C] hover:text-[#E6EFEA]'
+                    ? 'border-[#26A641] bg-[#0E4429] text-[#39D353]'
+                    : 'border-[#21262D] bg-[#161B22] text-[#8B949E] hover:text-[#E6EDF3]'
                 }`}
               >
                 {showForks ? 'Showing Forks' : 'Include Forks'}
@@ -281,26 +280,26 @@ export function ProjectsAndActivity({
               {Array.from({ length: 6 }).map((_, index) => (
                 <div
                   key={index}
-                  className="h-40 rounded-xl border border-[#1E2E25] bg-[#0E1511]/60 p-6"
+                  className="h-40 rounded-xl border border-[#21262D] bg-[#161B22]/60 p-6"
                 >
-                  <div className="h-4 w-2/3 rounded bg-[#1E2E25]" />
-                  <div className="mt-4 h-3 w-full rounded bg-[#15201A]" />
+                  <div className="h-4 w-2/3 rounded bg-[#21262D]" />
+                  <div className="mt-4 h-3 w-full rounded bg-[#1C2128]" />
                 </div>
               ))}
             </div>
           ) : error ? (
-            <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-[#1E2E25] bg-[#0E1511] p-6 sm:flex-row sm:items-center">
+            <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-[#21262D] bg-[#161B22] p-6 sm:flex-row sm:items-center">
               <div className="space-y-1">
-                <p className="text-sm font-medium text-[#E6EFEA]">
+                <p className="text-sm font-medium text-[#E6EDF3]">
                   Could not load live repositories
                 </p>
-                <p className="text-sm text-[#7A9183]">{error}</p>
+                <p className="text-sm text-[#8B949E]">{error}</p>
               </div>
               <div className="flex items-center gap-3 shrink-0">
                 <button
                   type="button"
                   onClick={onRetry}
-                  className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#355041] px-4 py-2 text-xs font-medium text-[#E6EFEA] whitespace-nowrap hover:bg-[#15201A]"
+                  className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#30363D] px-4 py-2 text-xs font-medium text-[#E6EDF3] whitespace-nowrap hover:bg-[#1C2128]"
                 >
                   <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                   Retry
@@ -309,7 +308,7 @@ export function ProjectsAndActivity({
                   href={`${PROFILE.githubUrl}?tab=repositories`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[40px] items-center gap-1 rounded-lg bg-[#4E9A74] px-4 py-2 text-xs font-semibold text-[#060C08] whitespace-nowrap hover:bg-[#8FC7A9]"
+                  className="inline-flex min-h-[40px] items-center gap-1 rounded-lg bg-[#26A641] px-4 py-2 text-xs font-semibold text-[#0D1117] whitespace-nowrap hover:bg-[#39D353]"
                 >
                   Open GitHub
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -317,8 +316,8 @@ export function ProjectsAndActivity({
               </div>
             </div>
           ) : filteredRepos.length === 0 ? (
-            <div className="rounded-xl border border-[#1E2E25] bg-[#0E1511] p-8 text-center">
-              <p className="text-sm text-[#94A89C]">
+            <div className="rounded-xl border border-[#21262D] bg-[#161B22] p-8 text-center">
+              <p className="text-sm text-[#8B949E]">
                 No repositories match your current filter.
               </p>
             </div>
@@ -332,27 +331,27 @@ export function ProjectsAndActivity({
                     rel="noopener noreferrer"
                     data-cursor="Repo"
                     onMouseMove={handleSpotlightMove}
-                    className="spotlight-card group flex h-full flex-col justify-between rounded-xl border border-[#1E2E25] bg-[#0E1511] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#4E9A74]"
+                    className="spotlight-card group flex h-full flex-col justify-between rounded-xl border border-[#21262D] bg-[#161B22] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#26A641]"
                   >
                     <div className="space-y-3">
                       <div className="flex items-start justify-between gap-3">
-                        <h3 className="font-display text-lg font-bold leading-snug text-[#E6EFEA] group-hover:text-[#8FC7A9] truncate">
+                        <h3 className="font-display text-lg font-bold leading-snug text-[#E6EDF3] group-hover:text-[#39D353] truncate">
                           {repo.name}
                         </h3>
                         <ArrowUpRight
-                          className="mt-1 h-4 w-4 shrink-0 text-[#5E7366] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#8FC7A9]"
+                          className="mt-1 h-4 w-4 shrink-0 text-[#6E7681] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#39D353]"
                           aria-hidden="true"
                         />
                       </div>
-                      <p className="line-clamp-3 text-sm leading-relaxed text-[#7A9183]">
+                      <p className="line-clamp-3 text-sm leading-relaxed text-[#8B949E]">
                         {repo.description || 'Repository hosted on GitHub under @Rishh2005.'}
                       </p>
                     </div>
 
-                    <p className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-[#94A89C] tabular-nums">
+                    <p className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-[#8B949E] tabular-nums">
                       {repo.language && <span>{repo.language}</span>}
                       {repo.language && (
-                        <span className="text-[#3B5244]" aria-hidden="true">
+                        <span className="text-[#30363D]" aria-hidden="true">
                           ·
                         </span>
                       )}
@@ -360,7 +359,7 @@ export function ProjectsAndActivity({
                         {repo.stargazers_count}{' '}
                         {repo.stargazers_count === 1 ? 'star' : 'stars'}
                       </span>
-                      <span className="text-[#3B5244]" aria-hidden="true">
+                      <span className="text-[#30363D]" aria-hidden="true">
                         ·
                       </span>
                       <span>{formatDate(repo.updated_at)}</span>

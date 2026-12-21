@@ -35,16 +35,25 @@ export interface StatCardAsset {
   href: string;
 }
 
+export const GITHUB_GREENS = [
+  { hex: '#161B22', label: 'L0' },
+  { hex: '#0E4429', label: 'L1' },
+  { hex: '#006D32', label: 'L2' },
+  { hex: '#26A641', label: 'L3' },
+  { hex: '#39D353', label: 'L4' },
+];
+
 export const PROFILE = {
   name: 'Rishabh Jain',
   username: 'Rishh2005',
-  role: 'AI & ML engineering student · Full-stack builder',
+  role: 'AI, ML & Full-Stack Engineer',
   location: 'Delhi, India',
   email: 'omgrishh@gmail.com',
   phone: '+91 93113 08751',
   githubUrl: 'https://github.com/Rishh2005',
-  bio: 'I’m Rishabh Jain — building GenAI workflows, computer vision tools, and full-stack web products designed to hold up outside notebooks.',
-  funFact: 'Most of my best commits happen after midnight.',
+  portfolioUrl: 'https://flyrankwebresumerishabh.netlify.app/',
+  bio: 'I build GenAI workflows, computer vision systems, and full-stack web products designed to hold up outside notebooks.',
+  funFact: 'Technical Lead at Code With Bugs · 40+ national hackathons · 10+ MVPs shipped.',
 };
 
 export const EXPERIENCE_ITEMS: ExperienceItem[] = [
@@ -149,6 +158,7 @@ export const STACK_CATEGORIES: StackCategory[] = [
       'scikit-learn',
       'NumPy',
       'Pandas',
+      'Jupyter',
     ],
   },
   {
@@ -167,12 +177,14 @@ export const STACK_CATEGORIES: StackCategory[] = [
       'HTML5',
       'CSS3',
       'Tailwind CSS',
+      'PyQt',
+      'Tkinter',
     ],
   },
   {
     id: 'databases',
     label: 'Databases',
-    title: 'Databases & Cloud',
+    title: 'Data & Cloud',
     summary: 'Storage engines, cloud platforms, and deployment basics.',
     items: [
       'PostgreSQL',
@@ -181,21 +193,21 @@ export const STACK_CATEGORIES: StackCategory[] = [
       'Oracle',
       'Google Cloud',
       'Firebase',
-      'Docker',
     ],
   },
   {
     id: 'tools',
     label: 'Tools',
-    title: 'Workflow & Leadership',
-    summary: 'Day-to-day tooling, design, and shipping under deadlines.',
+    title: 'Tools & Game Dev',
+    summary: 'Day-to-day engineering tools, design, and interactive Python engines.',
     items: [
-      'Git & GitHub',
+      'Git',
+      'Docker',
       'Postman',
-      'Tableau',
       'Figma',
       'VS Code',
-      'Pygame & Panda3D',
+      'Pygame',
+      'Panda3D',
     ],
   },
 ];
@@ -206,7 +218,7 @@ export const README_STAT_CARDS: StatCardAsset[] = [
     title: 'GitHub Overview',
     subtitle: 'Commits, pull requests, issues, and stars summary',
     imageUrl:
-      'https://github-readme-stats-fast.vercel.app/api?username=Rishh2005&show_icons=true&count_private=true&include_all_commits=true&bg_color=0B100D&title_color=8FC7A9&text_color=C9D5CE&icon_color=4E9A74&border_color=1E2E25&border_radius=10&custom_title=GitHub%20Overview',
+      'https://github-readme-stats-fast.vercel.app/api?username=Rishh2005&show_icons=true&count_private=true&include_all_commits=true&bg_color=0D1117&title_color=39D353&text_color=C9D1D9&icon_color=26A641&border_color=21262D&border_radius=8&custom_title=GitHub%20Overview',
     href: 'https://github.com/Rishh2005',
   },
   {
@@ -214,7 +226,7 @@ export const README_STAT_CARDS: StatCardAsset[] = [
     title: 'Top Languages',
     subtitle: 'Languages across public repositories',
     imageUrl:
-      'https://github-readme-stats-fast.vercel.app/api/top-langs/?username=Rishh2005&layout=compact&langs_count=8&bg_color=0B100D&title_color=8FC7A9&text_color=C9D5CE&border_color=1E2E25&border_radius=10&custom_title=Top%20Languages',
+      'https://github-readme-stats-fast.vercel.app/api/top-langs/?username=Rishh2005&layout=compact&langs_count=8&bg_color=0D1117&title_color=39D353&text_color=C9D1D9&border_color=21262D&border_radius=8&custom_title=Top%20Languages',
     href: 'https://github.com/Rishh2005',
   },
   {
@@ -222,15 +234,15 @@ export const README_STAT_CARDS: StatCardAsset[] = [
     title: 'GitHub Streak',
     subtitle: 'Daily commit consistency and longest streak',
     imageUrl:
-      'https://streak-stats.demolab.com?user=Rishh2005&background=0B100D&border=1E2E25&stroke=1E2E25&ring=4E9A74&fire=8FC7A9&currStreakNum=E6EFEA&currStreakLabel=8FC7A9&sideNums=E6EFEA&sideLabels=94A89C&dates=687D70&border_radius=10',
+      'https://streak-stats.demolab.com?user=Rishh2005&background=0D1117&border=21262D&stroke=21262D&ring=26A641&fire=39D353&currStreakNum=E6EDF3&currStreakLabel=39D353&sideNums=E6EDF3&sideLabels=8B949E&dates=6E7681&border_radius=8',
     href: 'https://github.com/Rishh2005',
   },
   {
     id: 'activity-graph',
     title: 'Contribution Activity',
-    subtitle: 'Served via the working Cloudflare Worker mirror (replaces the paused Vercel endpoint)',
+    subtitle: 'Served via the working Cloudflare Worker mirror',
     imageUrl:
-      'https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=Rishh2005&bg_color=0B100D&color=94A89C&line=4E9A74&point=8FC7A9&area=true&area_color=1D3A2B&hide_border=false&border_color=1E2E25&radius=10&line_curve=natural&custom_title=Contribution%20Activity',
+      'https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=Rishh2005&bg_color=0D1117&color=8B949E&line=26A641&point=39D353&area=true&area_color=0E4429&hide_border=false&border_color=21262D&radius=8&line_curve=natural&custom_title=Contribution%20Activity',
     href: 'https://github.com/Rishh2005',
   },
 ];

@@ -96,10 +96,10 @@ export function CustomCursor() {
         ref={ringRef}
         className={`fixed left-0 top-0 flex items-center justify-center rounded-full border transition-[width,height,background-color,border-color] duration-200 ease-out will-change-transform ${
           label
-            ? 'h-16 w-16 border-[#8FC7A9] bg-[#4E9A74]/90 text-[#060C08]'
+            ? 'h-16 w-16 border-[#39D353] bg-[#26A641]/95 text-[#0D1117]'
             : active
-              ? 'h-11 w-11 border-[#8FC7A9]/80 bg-[#8FC7A9]/10'
-              : 'h-8 w-8 border-[#8FC7A9]/45 bg-transparent'
+              ? 'h-11 w-11 border-[#39D353]/85 bg-[#26A641]/12'
+              : 'h-8 w-8 border-[#39D353]/45 bg-transparent'
         }`}
       >
         {label && (
@@ -110,7 +110,7 @@ export function CustomCursor() {
       </div>
       <div
         ref={dotRef}
-        className={`fixed left-0 top-0 h-1.5 w-1.5 rounded-full bg-[#8FC7A9] transition-opacity duration-150 will-change-transform ${
+        className={`fixed left-0 top-0 h-1.5 w-1.5 rounded-full bg-[#39D353] transition-opacity duration-150 will-change-transform ${
           label ? 'opacity-0' : 'opacity-100'
         }`}
       />

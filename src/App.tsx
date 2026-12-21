@@ -21,9 +21,9 @@ export function App() {
     useGitHubData(PROFILE.username);
 
   return (
-    <div className="relative min-h-screen bg-[#080B09] text-[#E6EFEA]">
+    <div className="relative min-h-screen bg-[#0D1117] text-[#E6EDF3]">
       <div
-        className="film-grain pointer-events-none fixed inset-0 z-[80] opacity-25"
+        className="film-grain pointer-events-none fixed inset-0 z-[80] opacity-20"
         aria-hidden="true"
       />
       <ScrollProgress />
@@ -51,33 +51,33 @@ export function App() {
         />
       </main>
 
-      <footer className="border-t border-[#1E2E25] bg-[#050806]">
+      <footer className="border-t border-[#21262D] bg-[#090D12]">
         <div className="mx-auto max-w-6xl px-6 pt-16 pb-10 lg:px-8 lg:pt-20">
           <Reveal>
             <div className="flex flex-col items-start justify-between gap-8 pb-16 lg:flex-row lg:items-end">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#8FC7A9]">
+                <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#39D353]">
                   Have a problem worth solving?
                 </p>
                 <a
                   href={`mailto:${PROFILE.email}`}
                   data-cursor="Email"
-                  className="mt-3 block font-display text-[clamp(2.8rem,7vw,6.2rem)] font-extrabold leading-[0.95] tracking-[-0.06em] text-[#E6EFEA] transition-colors hover:text-[#8FC7A9]"
+                  className="mt-3 block font-display text-[clamp(2.8rem,7vw,6.2rem)] font-extrabold leading-[0.95] tracking-[-0.06em] text-[#E6EDF3] transition-colors hover:text-[#39D353]"
                 >
                   Let’s build.
                 </a>
               </div>
 
-              <div className="flex flex-wrap items-center gap-5 text-sm text-[#94A89C]">
+              <div className="flex flex-wrap items-center gap-5 text-sm text-[#8B949E]">
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="transition-colors hover:text-[#E6EFEA]"
+                  className="transition-colors hover:text-[#E6EDF3]"
                 >
                   {PROFILE.email}
                 </a>
                 <a
                   href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
-                  className="transition-colors hover:text-[#E6EFEA]"
+                  className="transition-colors hover:text-[#E6EDF3]"
                 >
                   {PROFILE.phone}
                 </a>
@@ -85,10 +85,10 @@ export function App() {
             </div>
           </Reveal>
 
-          <div className="flex flex-col gap-4 border-t border-[#1E2E25] pt-6 text-xs text-[#7A9183] sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-4 border-t border-[#21262D] pt-6 text-xs text-[#8B949E] sm:flex-row sm:items-center sm:justify-between">
             <p>
               © 2026 {PROFILE.name}
-              <span className="mx-2 text-[#3B5244]" aria-hidden="true">
+              <span className="mx-2 text-[#30363D]" aria-hidden="true">
                 ·
               </span>
               AI, ML &amp; Full-stack engineering
@@ -101,7 +101,7 @@ export function App() {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 whitespace-nowrap transition-colors hover:text-[#E6EFEA]"
+                  className="inline-flex items-center gap-1 whitespace-nowrap transition-colors hover:text-[#E6EDF3]"
                 >
                   {link.label}
                   <ArrowUpRight className="h-3 w-3 opacity-60" aria-hidden="true" />
@@ -110,7 +110,7 @@ export function App() {
               <button
                 type="button"
                 onClick={() => setReadmeOpen(true)}
-                className="whitespace-nowrap text-[#8FC7A9] transition-colors hover:underline underline-offset-4"
+                className="whitespace-nowrap text-[#39D353] transition-colors hover:underline underline-offset-4"
               >
                 README.md
               </button>

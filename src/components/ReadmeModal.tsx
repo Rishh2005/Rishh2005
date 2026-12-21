@@ -47,16 +47,16 @@ export function ReadmeModal({ open, onClose }: ReadmeModalProps) {
         }
       }}
     >
-      <div className="flex max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#1E2E25] bg-[#080B09]">
-        <div className="flex items-center justify-between gap-4 border-b border-[#1E2E25] px-6 py-4">
+      <div className="flex max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#30363D] bg-[#0D1117]">
+        <div className="flex items-center justify-between gap-4 border-b border-[#21262D] px-6 py-4">
           <div className="min-w-0">
             <h2
               id="readme-modal-title"
-              className="font-display text-lg font-semibold text-[#E6EFEA] truncate"
+              className="font-display text-lg font-semibold text-[#E6EDF3] truncate"
             >
               Rishh2005/README.md
             </h2>
-            <p className="text-xs text-[#7A9183]">
+            <p className="text-xs text-[#8B949E]">
               Ready to paste into your GitHub profile repository
             </p>
           </div>
@@ -65,7 +65,7 @@ export function ReadmeModal({ open, onClose }: ReadmeModalProps) {
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#4E9A74] px-3 py-1.5 text-xs font-semibold text-[#060C08] whitespace-nowrap transition-colors hover:bg-[#8FC7A9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8FC7A9]"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#26A641] px-3 py-1.5 text-xs font-semibold text-[#0D1117] whitespace-nowrap transition-colors hover:bg-[#39D353] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39D353]"
             >
               {copied ? (
                 <>
@@ -84,15 +84,15 @@ export function ReadmeModal({ open, onClose }: ReadmeModalProps) {
               type="button"
               onClick={onClose}
               aria-label="Close README preview"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#1E2E25] text-[#94A89C] transition-colors hover:bg-[#0E1511] hover:text-[#E6EFEA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8FC7A9]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#30363D] text-[#8B949E] transition-colors hover:bg-[#161B22] hover:text-[#E6EDF3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39D353]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        <div className="overflow-y-auto bg-[#0B100D] p-6">
-          <pre className="whitespace-pre-wrap break-words font-mono text-xs leading-relaxed text-[#C9D5CE]">
+        <div className="overflow-y-auto bg-[#0D1117] p-6">
+          <pre className="whitespace-pre-wrap break-words font-mono text-xs leading-relaxed text-[#C9D1D9]">
             {readmeRaw}
           </pre>
         </div>

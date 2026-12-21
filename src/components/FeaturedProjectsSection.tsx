@@ -15,18 +15,18 @@ export function FeaturedProjectsSection() {
   return (
     <section
       id="projects"
-      className="mx-auto max-w-6xl border-b border-[#1E2E25] px-6 py-16 lg:px-8 lg:py-24"
+      className="mx-auto max-w-6xl border-b border-[#21262D] px-6 py-16 lg:px-8 lg:py-24"
     >
       <Reveal>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#8FC7A9] lg:col-span-3">
+          <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#39D353] lg:col-span-3">
             02. Selected Work
           </p>
           <div className="space-y-4 lg:col-span-9">
-            <h2 className="font-display text-[clamp(2rem,4.5vw,3.6rem)] font-bold leading-[1.03] tracking-[-0.04em] text-[#E6EFEA]">
+            <h2 className="font-display text-[clamp(2rem,4.5vw,3.6rem)] font-bold leading-[1.03] tracking-[-0.04em] text-[#E6EDF3]">
               Systems for planet and people.
             </h2>
-            <p className="max-w-2xl text-sm leading-relaxed text-[#94A89C] sm:text-base">
+            <p className="max-w-2xl text-sm leading-relaxed text-[#8B949E] sm:text-base">
               Featured builds combining full-stack engineering with machine
               learning, environmental intelligence, and accessible healthcare.
             </p>
@@ -48,31 +48,31 @@ export function FeaturedProjectsSection() {
                 rel="noopener noreferrer"
                 data-cursor="View"
                 onMouseMove={handleSpotlightMove}
-                className="spotlight-card group flex min-h-[300px] h-full flex-col justify-between rounded-2xl border border-[#1E2E25] bg-[#0E1511] p-7 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#8FC7A9] hover:bg-[#E6EFEA] hover:text-[#080B09] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8FC7A9]"
+                className="spotlight-card group flex min-h-[300px] h-full flex-col justify-between rounded-2xl border border-[#21262D] bg-[#161B22] p-7 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#39D353] hover:bg-[#E6EDF3] hover:text-[#0D1117] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39D353]"
               >
                 <div className="flex items-start justify-between gap-4">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#8FC7A9] transition-colors group-hover:text-[#194A37]">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#39D353] transition-colors group-hover:text-[#006D32]">
                     {project.category}
                   </span>
-                  <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#1E2E25] text-[#8FC7A9] transition-colors group-hover:border-[#080B09]/20 group-hover:bg-[#080B09] group-hover:text-[#E6EFEA]">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#30363D] text-[#39D353] transition-colors group-hover:border-[#0D1117]/20 group-hover:bg-[#0D1117] group-hover:text-[#39D353]">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                 </div>
 
                 <div className="mt-12 space-y-3">
                   <div className="flex items-center justify-between gap-4">
-                    <h3 className="font-display text-2xl font-bold tracking-tight text-[#E6EFEA] transition-colors group-hover:text-[#080B09] sm:text-3xl">
+                    <h3 className="font-display text-2xl font-bold tracking-tight text-[#E6EDF3] transition-colors group-hover:text-[#0D1117] sm:text-3xl">
                       {project.title}
                     </h3>
                     <ArrowUpRight
-                      className="h-5 w-5 shrink-0 text-[#687D70] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[#080B09]"
+                      className="h-5 w-5 shrink-0 text-[#6E7681] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[#0D1117]"
                       aria-hidden="true"
                     />
                   </div>
-                  <p className="text-sm leading-relaxed text-[#94A89C] transition-colors group-hover:text-[#2D3B33]">
+                  <p className="text-sm leading-relaxed text-[#8B949E] transition-colors group-hover:text-[#24292F]">
                     {project.description}
                   </p>
-                  <p className="pt-2 font-mono text-xs text-[#7A9183] transition-colors group-hover:text-[#194A37]">
+                  <p className="pt-2 font-mono text-xs text-[#6E7681] transition-colors group-hover:text-[#006D32]">
                     {project.tags.join(' · ')}
                   </p>
                 </div>
