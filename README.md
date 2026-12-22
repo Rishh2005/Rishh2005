@@ -35,16 +35,6 @@ I build GenAI workflows, computer vision systems, and full-stack web products de
 
 ---
 
-### Selected Work
-
-| Project | What it does | Stack |
-| :--- | :--- | :--- |
-| **[Eco Track](https://github.com/Rishh2005/Eco-Track)** | Mining-sector platform monitoring environmental impact and occupational safety with ML hazard alerts | `React.js` `Flask` `ML` `SQLite` |
-| **[CompostIQ](https://github.com/Rishh2005/CompostIQ)** | Analytics engine evaluating decomposition efficiency for municipal waste optimization | `Python` `ML` `Tableau` |
-| **[HealthConnect](https://github.com/Rishh2005/Healthconnect)** | Neural-network disease prediction paired with OpenCV and MediaPipe vision tools | `TensorFlow` `OpenCV` `MediaPipe` |
-
----
-
 ### Tech Stack
 
 <table>
