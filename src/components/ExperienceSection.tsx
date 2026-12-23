@@ -1,7 +1,59 @@
-import { EXPERIENCE_ITEMS } from '../data/profileData';
+import { useState } from 'react';
+import { EXPERIENCE_ITEMS, type ExperienceItem } from '../data/profileData';
 import { Reveal } from './Reveal';
 
+type RoleFilter = 'all' | 'ai' | 'other';
+
+const FILTER_OPTIONS: { id: RoleFilter; label: string }[] = [
+  { id: 'all', label: 'All roles' },
+  { id: 'ai', label: 'AI & ML' },
+  { id: 'other', label: 'Open source & web' },
+];
+
+function matchesFilter(item: ExperienceItem, filter: RoleFilter): boolean {
+  if (filter === 'all') return true;
+  const text = `${item.role} ${item.company} ${item.skills}`.toLowerCase();
+  const isAiRole =
+    text.includes('ai ') ||
+    text.includes('machine learning') ||
+    text.includes('artificial intelligence');
+  return filter === 'ai' ? isAiRole : !isAiRole || item.company.includes('GirlScript') || item.company.includes('1M1B');
+}
+
+function CompanyLogo({ item }: { item: ExperienceItem }) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#30363D] bg-[#161B22] font-display text-sm font-bold text-[#39D353]">
+        {item.company
+          .split(' ')
+          .slice(0, 2)
+          .map((part) => part[0])
+          .join('')}
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#30363D] bg-white p-1.5 transition-transform duration-300 group-hover:scale-105">
+      <img
+        src={item.logo}
+        alt={`${item.company} logo`}
+        onError={() => setFailed(true)}
+        className="h-full w-full object-contain"
+      />
+    </div>
+  );
+}
+
 export function ExperienceSection() {
+  const [filter, setFilter] = useState<RoleFilter>('all');
+
+  const visibleItems = EXPERIENCE_ITEMS.filter((item) =>
+    matchesFilter(item, filter)
+  );
+
   return (
     <section
       id="experience"
@@ -9,45 +61,94 @@ export function ExperienceSection() {
     >
       <Reveal>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#39D353] lg:col-span-3">
+          <p className="font-mono text-xs text-[#39D353] lg:col-span-3">
             01. Experience
           </p>
-          <div className="space-y-4 lg:col-span-9">
-            <h2 className="font-display text-[clamp(2rem,4.5vw,3.6rem)] font-bold leading-[1.03] tracking-[-0.04em] text-[#E6EDF3]">
-              Work that moves from idea to impact.
-            </h2>
-            <p className="max-w-2xl text-sm leading-relaxed text-[#8B949E] sm:text-base">
-              Hands-on experience spanning client-facing MERN applications,
-              stakeholder discovery, sustainability data, and analytical storytelling.
-            </p>
+          <div className="flex flex-col justify-between gap-6 lg:col-span-9 lg:flex-row lg:items-end">
+            <div className="space-y-4">
+              <h2 className="font-display text-[clamp(2rem,4.5vw,3.6rem)] font-bold leading-[1.03] tracking-[-0.04em] text-[#E6EDF3]">
+                Work that moves from idea to impact.
+              </h2>
+              <p className="max-w-2xl text-sm leading-relaxed text-[#8B949E] sm:text-base">
+                Six roles across AI content systems, healthcare ML pipelines,
+                retrieval workflows, open-source multi-agent engineering, climate
+                analytics, and client web delivery.
+              </p>
+            </div>
+
+            <div
+              role="tablist"
+              aria-label="Filter experience roles"
+              className="flex flex-wrap items-center gap-1 self-start rounded-xl border border-[#21262D] bg-[#161B22] p-1 lg:self-end shrink-0"
+            >
+              {FILTER_OPTIONS.map((option) => {
+                const isSelected = filter === option.id;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setFilter(option.id)}
+                    className={`min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39D353] ${
+                      isSelected
+                        ? 'bg-[#26A641] text-[#0D1117]'
+                        : 'text-[#8B949E] hover:text-[#E6EDF3]'
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </Reveal>
 
-      <div className="mt-14 border-t border-[#21262D] lg:ml-[25%]">
-        {EXPERIENCE_ITEMS.map((item, index) => (
-          <Reveal key={item.company} delayMs={index * 110}>
-            <article className="group grid grid-cols-1 gap-4 border-b border-[#21262D] py-9 transition-colors hover:bg-[#161B22]/60 sm:grid-cols-12 sm:gap-8 sm:px-4 sm:-mx-4 sm:rounded-xl">
-              <p className="font-mono text-xs uppercase tracking-[0.06em] text-[#8B949E] sm:col-span-4">
-                {item.date}
-              </p>
-              <div className="space-y-3 sm:col-span-8">
+      <div className="mt-14 divide-y divide-[#21262D] border-t border-b border-[#21262D]">
+        {visibleItems.map((item, index) => (
+          <Reveal key={`${item.company}-${item.date}`} delayMs={index * 55}>
+            <article className="group relative grid grid-cols-1 gap-5 py-8 transition-colors hover:bg-[#161B22]/55 sm:px-4 sm:-mx-4 sm:rounded-xl lg:grid-cols-12 lg:gap-8">
+              <div className="relative flex items-start gap-4 lg:col-span-4">
+                {index < visibleItems.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-14 -bottom-8 left-6 hidden w-px bg-[#21262D] lg:block"
+                  />
+                )}
+                <CompanyLogo item={item} />
+                <div className="min-w-0 space-y-1">
+                  <p className="font-mono text-xs text-[#39D353] tabular-nums">
+                    {item.date}
+                  </p>
+                  <p className="text-xs text-[#8B949E]">
+                    {item.type}
+                    <span className="mx-1.5 text-[#30363D]" aria-hidden="true">
+                      ·
+                    </span>
+                    {item.duration}
+                  </p>
+                  <p className="text-xs text-[#6E7681]">{item.location}</p>
+                </div>
+              </div>
+
+              <div className="space-y-3 lg:col-span-8">
                 <div>
-                  <h3 className="font-display text-2xl font-bold text-[#E6EDF3] transition-colors group-hover:text-[#39D353]">
+                  <h3 className="font-display text-xl font-bold text-[#E6EDF3] transition-colors group-hover:text-[#39D353] sm:text-2xl">
                     {item.role}
                   </h3>
-                  <p className="mt-1 text-sm font-semibold text-[#26A641]">
+                  <p className="mt-0.5 text-sm font-semibold text-[#26A641]">
                     {item.company}
                   </p>
                 </div>
-                <ul className="space-y-2 text-sm leading-relaxed text-[#8B949E]">
-                  {item.highlights.map((bullet) => (
-                    <li key={bullet} className="flex gap-3">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-[2px] bg-[#26A641]" aria-hidden="true" />
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
+
+                <p className="max-w-2xl text-sm leading-relaxed text-[#8B949E]">
+                  {item.summary}
+                </p>
+
+                <p className="pt-1 font-mono text-xs text-[#6E7681]">
+                  {item.skills}
+                </p>
               </div>
             </article>
           </Reveal>

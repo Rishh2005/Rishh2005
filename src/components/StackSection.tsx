@@ -25,7 +25,7 @@ export function StackSection() {
       <Reveal>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl space-y-3">
-            <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#39D353]">
+            <p className="font-mono text-xs text-[#39D353]">
               03. Toolkit
             </p>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.4rem)] font-bold leading-[1.03] tracking-[-0.04em] text-[#E6EDF3]">

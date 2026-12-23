@@ -11,6 +11,7 @@
     background-color: #0d1117;
     color: #e6edf3;
     font-family: var(--font-sans);
+    scroll-behavior: smooth;
     scroll-padding-top: 84px;
   }
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react';
 import { CustomCursor } from './components/CustomCursor';
 import { ScrollProgress } from './components/ScrollProgress';
 import { Header } from './components/Header';
@@ -10,15 +10,24 @@ import { FeaturedProjectsSection } from './components/FeaturedProjectsSection';
 import { StackSection } from './components/StackSection';
 import { EducationHonorsSection } from './components/EducationHonorsSection';
 import { ProjectsAndActivity } from './components/ProjectsAndActivity';
-import { ReadmeModal } from './components/ReadmeModal';
 import { Reveal } from './components/Reveal';
 import { PROFILE, SOCIAL_LINKS } from './data/profileData';
 import { useGitHubData } from './hooks/useGitHubData';
 
 export function App() {
-  const [readmeOpen, setReadmeOpen] = useState(false);
   const { user, repos, languageShares, totalStars, loading, error, retry } =
     useGitHubData(PROFILE.username);
+  const [copiedFooter, setCopiedFooter] = useState(false);
+
+  async function handleCopyEmail() {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopiedFooter(true);
+      window.setTimeout(() => setCopiedFooter(false), 2000);
+    } catch {
+      setCopiedFooter(false);
+    }
+  }
 
   return (
     <div className="relative min-h-screen bg-[#0D1117] text-[#E6EDF3]">
@@ -31,15 +40,10 @@ export function App() {
       <Header />
 
       <main>
-        <Hero
-          user={user}
-          totalStars={totalStars}
-          loading={loading}
-          onOpenReadme={() => setReadmeOpen(true)}
-        />
+        <Hero user={user} totalStars={totalStars} loading={loading} />
         <MarqueeRibbon />
         <ExperienceSection />
-        <FeaturedProjectsSection />
+        <FeaturedProjectsSection repos={repos} />
         <StackSection />
         <EducationHonorsSection />
         <ProjectsAndActivity
@@ -56,7 +60,7 @@ export function App() {
           <Reveal>
             <div className="flex flex-col items-start justify-between gap-8 pb-16 lg:flex-row lg:items-end">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#39D353]">
+                <p className="font-mono text-xs text-[#39D353]">
                   Have a problem worth solving?
                 </p>
                 <a
@@ -75,9 +79,27 @@ export function App() {
                 >
                   {PROFILE.email}
                 </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#21262D] bg-[#161B22] px-3 py-1.5 text-xs font-medium text-[#C9D1D9] whitespace-nowrap transition-colors hover:border-[#39D353] hover:text-[#E6EDF3]"
+                >
+                  {copiedFooter ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-[#39D353]" aria-hidden="true" />
+                      <span className="text-[#39D353]">Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
                 <a
                   href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
-                  className="transition-colors hover:text-[#E6EDF3]"
+                  className="transition-colors hover:text-[#E6EDF3] tabular-nums"
                 >
                   {PROFILE.phone}
                 </a>
@@ -107,19 +129,18 @@ export function App() {
                   <ArrowUpRight className="h-3 w-3 opacity-60" aria-hidden="true" />
                 </a>
               ))}
-              <button
-                type="button"
-                onClick={() => setReadmeOpen(true)}
-                className="whitespace-nowrap text-[#39D353] transition-colors hover:underline underline-offset-4"
+              <a
+                href="#top"
+                data-cursor="Top"
+                className="inline-flex items-center gap-1 whitespace-nowrap text-[#39D353] transition-colors hover:text-[#56D364]"
               >
-                README.md
-              </button>
+                Top
+                <ArrowUp className="h-3 w-3" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>
       </footer>
-
-      <ReadmeModal open={readmeOpen} onClose={() => setReadmeOpen(false)} />
     </div>
   );
 }

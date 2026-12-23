@@ -14,17 +14,27 @@ export interface SocialLink {
 
 export interface ExperienceItem {
   date: string;
+  duration: string;
   role: string;
   company: string;
-  highlights: string[];
+  type: string;
+  location: string;
+  logo: string;
+  summary: string;
+  skills: string;
 }
 
 export interface FeaturedProject {
+  number: string;
   category: string;
   title: string;
-  description: string;
   tags: string[];
   url: string;
+}
+
+export interface HonorItem {
+  title: string;
+  detail: string;
 }
 
 export interface StatCardAsset {
@@ -46,76 +56,172 @@ export const GITHUB_GREENS = [
 export const PROFILE = {
   name: 'Rishabh Jain',
   username: 'Rishh2005',
+  leetcodeUsername: 'Rishabh1913',
   role: 'AI, ML & Full-Stack Engineer',
-  location: 'Delhi, India',
+  location: 'North East Delhi, India',
   email: 'omgrishh@gmail.com',
   phone: '+91 93113 08751',
   githubUrl: 'https://github.com/Rishh2005',
-  portfolioUrl: 'https://flyrankwebresumerishabh.netlify.app/',
-  bio: 'I build GenAI workflows, computer vision systems, and full-stack web products designed to hold up outside notebooks.',
-  funFact: 'Technical Lead at Code With Bugs · 40+ national hackathons · 10+ MVPs shipped.',
+  linkedinUrl: 'https://www.linkedin.com/in/rishabh-jain2005/',
+  leetcodeUrl: 'https://leetcode.com/u/Rishabh1913/',
+  resumePdfUrl: '/assets/aistudio/Rishh_Latest_Resume_1ff55c99.pdf',
+  bio: 'I build GenAI workflows, agentic systems, computer vision tools, and full-stack web apps designed to hold up in production — not just inside notebooks.',
+};
+
+export const LEETCODE_SNAPSHOT = {
+  total: 77,
+  easy: 50,
+  medium: 19,
+  hard: 8,
+  cardUrl:
+    'https://leetcard.jacoblin.cool/Rishabh1913?theme=dark&font=DM%20Mono&ext=heatmap',
 };
 
 export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
-    date: 'Jul — Aug 2025',
-    role: 'AI & Sustainability Intern',
-    company: '1M1B — 1 Million for 1 Billion',
-    highlights: [
-      'Architected data-driven solutions for sustainability challenges, improving waste tracking and data accuracy.',
-      'Built Tableau dashboards for environmental metrics and operational decisions.',
-      'Presented solutions to global industry leaders and cross-functional teams.',
-    ],
+    date: 'Dec 2026 — Present',
+    duration: '1 mo',
+    role: 'AI Content Reviewer',
+    company: 'Miraquill (Formerly Mirakee)',
+    type: 'Internship',
+    location: 'Remote',
+    logo: '/assets/aistudio/image_851bf041.png',
+    summary:
+      'Reviewing AI-generated content and refining prompt workflows for quality and tone.',
+    skills: 'AI Prompting · Artificial Intelligence',
   },
   {
-    date: 'Jun — Jul 2025',
-    role: 'Web Developer Intern',
+    date: 'Aug 2026 — Nov 2026',
+    duration: '4 mos',
+    role: 'AI & Machine Learning',
+    company: 'Curelex Healthtech',
+    type: 'Internship',
+    location: 'Prayagraj, Uttar Pradesh · Remote',
+    logo: '/assets/aistudio/image_1d2d31da.png',
+    summary:
+      'Developed AI and machine-learning workflows that reduced repetitive manual effort by 75%. Packaged backend services with Docker and Kubernetes for reliable, scalable deployments in a live application.',
+    skills: 'Machine Learning · Docker · Kubernetes',
+  },
+  {
+    date: 'Jul 2026 — Oct 2026',
+    duration: '4 mos',
+    role: 'Artificial Intelligence Intern',
+    company: 'FlyRank AI',
+    type: 'Internship',
+    location: 'Remote',
+    logo: '/assets/aistudio/image_12c36a39.png',
+    summary:
+      'Explored next-gen AI search ecosystems and built practical workflows connecting web architecture to LLMs while optimizing retrieval prompt structures.',
+    skills: 'Prompt Engineering · LLM Workflows · Problem Solving',
+  },
+  {
+    date: 'May 2026 — Oct 2026',
+    duration: '6 mos',
+    role: 'Contributor',
+    company: 'GirlScript Summer of Code',
+    type: 'Part-time',
+    location: 'Delhi, India · Remote',
+    logo: '/assets/aistudio/image_1ebbcfd5.png',
+    summary:
+      'Secured Rank 2 nationwide in the AI Agent Track (GSSoC ’26). Designed, debugged, and refined multi-agent workflows across open-source AI systems.',
+    skills: 'Multi-Agent AI · Open Source · Pull Requests',
+  },
+  {
+    date: 'Jul 2025 — Aug 2025',
+    duration: '2 mos',
+    role: 'AI & Sustainability Intern',
+    company: '1M1B (1 Million for 1 Billion)',
+    type: 'Internship',
+    location: 'Remote',
+    logo: '/assets/aistudio/image_2b951e65.png',
+    summary:
+      'Worked on a real-world environmental problem-solving project using Tableau and data visualization while exploring green tech and Net Zero initiatives.',
+    skills: 'Tableau · Data Visualization · Sustainability',
+  },
+  {
+    date: 'Jun 2025 — Jul 2025',
+    duration: '2 mos',
+    role: 'Web Developer',
     company: 'BOOST STAR Experts',
-    highlights: [
-      'Engineered and launched responsive, client-facing applications with the MERN stack for scalable business platforms.',
-      'Translated stakeholder needs and requirement-gap analysis into clear technical specifications.',
-    ],
+    type: 'Internship',
+    location: 'Chhattisgarh, India · Remote',
+    logo: '/assets/aistudio/image_02c69a8c.png',
+    summary:
+      'Built and launched responsive client web projects focused on user requirements, modern UI animations, and REST API integrations.',
+    skills: 'Web Development · REST APIs · UI Engineering',
   },
 ];
 
 export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
-    category: 'AI industrial platform',
-    title: 'Eco Track',
-    description:
-      'End-to-end mining-sector platform monitoring environmental impact and occupational safety with automated ML hazard alerts.',
-    tags: ['React.js', 'Python / Flask', 'ML / SQLite'],
-    url: 'https://github.com/Rishh2005/Eco-Track',
+    number: '01',
+    category: 'Automated Hiring',
+    title: 'Candidate Screener',
+    tags: ['Python', 'Flask', 'ML', 'Docker'],
+    url: 'https://github.com/Rishh2005/Candidate-Screener',
   },
   {
-    category: 'Analytics engine',
+    number: '02',
+    category: 'AI Waste Analytics',
     title: 'CompostIQ',
-    description:
-      'Intelligent analysis of decomposition-efficiency metrics with practical recommendations for municipal waste optimization.',
-    tags: ['Python', 'Machine Learning', 'Tableau'],
+    tags: ['Python', 'LLM', 'Tableau'],
     url: 'https://github.com/Rishh2005/CompostIQ',
   },
   {
-    category: 'Computer vision & AI',
-    title: 'HealthConnect',
-    description:
-      'Neural-network disease prediction paired with OpenCV and MediaPipe vision tools for wellness and biomechanics tracking.',
-    tags: ['TensorFlow', 'Deep Learning', 'OpenCV', 'MediaPipe'],
-    url: 'https://github.com/Rishh2005/Healthconnect',
+    number: '03',
+    category: 'Healthcare AI',
+    title: 'MediCard',
+    tags: ['React.js', 'Python', 'Maps API'],
+    url: 'https://github.com/Rishh2005/Medicard',
+  },
+  {
+    number: '04',
+    category: 'Industrial Safety',
+    title: 'Eco Track',
+    tags: ['React.js', 'Flask', 'SQLite'],
+    url: 'https://github.com/Rishh2005/Eco-Track',
   },
 ];
 
 export const EDUCATION = {
+  school: 'Teerthanker Mahaveer University, Moradabad, Uttar Pradesh',
   degree: 'Bachelor of Technology in Computer Science',
-  detail: 'Specialization in AI, Machine Learning & Deep Learning · Moradabad, Uttar Pradesh',
-  period: '2023 — 2027 · Pursuing',
+  specialization: 'Artificial Intelligence, Machine Learning & Deep Learning',
+  cgpa: '7.8 / 10',
+  period: '2023 — 2027 (Expected)',
+  coursework: [
+    'Data Structures & Algorithms',
+    'Machine Learning',
+    'Deep Learning',
+    'Database Management Systems',
+    'Big Data',
+    'Computer Networks',
+  ],
 };
 
+export const HONORS: HonorItem[] = [
+  {
+    title: 'GirlScript Summer of Code (GSSoC 2026)',
+    detail:
+      'Top 2 National Rank (AI Agent Track) among 5,000 participants for building stateful AI workflows.',
+  },
+  {
+    title: '40+ National Hackathons',
+    detail:
+      'Team Lead (“Code With Bugs”); Finalist in Internal Smart India Hackathon & EY Techathon.',
+  },
+  {
+    title: 'Algorand Blockchain Competition',
+    detail:
+      'Global Semi-Finalist for decentralized Web3 application design.',
+  },
+];
+
 export const CERTIFICATIONS = [
-  'Generative AI — Microsoft / LinkedIn & Google Gen AI Academy',
+  'Generative AI — Microsoft & LinkedIn Career Essentials',
+  'Generative AI — Google Gen AI Academy',
   'Neural Networks & Machine Learning — IBM',
   'Python Essentials 1 & 2 — Cisco',
-  'Infosys Foundation Certifications',
 ];
 
 export const SOCIAL_LINKS: SocialLink[] = [
@@ -126,8 +232,13 @@ export const SOCIAL_LINKS: SocialLink[] = [
   },
   {
     label: 'LinkedIn',
-    handle: 'rishabh-jain',
-    url: 'https://www.linkedin.com/in/rishabh-jain-625955293/',
+    handle: 'rishabh-jain2005',
+    url: 'https://www.linkedin.com/in/rishabh-jain2005/',
+  },
+  {
+    label: 'LeetCode',
+    handle: 'Rishabh1913',
+    url: 'https://leetcode.com/u/Rishabh1913/',
   },
   {
     label: 'HackerRank',
@@ -143,76 +254,69 @@ export const SOCIAL_LINKS: SocialLink[] = [
 
 export const STACK_CATEGORIES: StackCategory[] = [
   {
-    id: 'ai-ml',
-    label: 'AI / ML',
-    title: 'AI, ML & Data',
-    summary: 'LLMs, agentic pipelines, vision tools, and classical modeling.',
-    items: [
-      'Python',
-      'PyTorch',
-      'TensorFlow',
-      'LangGraph',
-      'LangChain',
-      'OpenCV',
-      'MediaPipe',
-      'scikit-learn',
-      'NumPy',
-      'Pandas',
-      'Jupyter',
-    ],
-  },
-  {
     id: 'languages',
     label: 'Languages',
-    title: 'Languages & Web',
-    summary: 'Full-stack frameworks, REST APIs, and systems languages.',
+    title: 'Languages',
+    summary: 'Core programming, scripting, markup, and query languages.',
+    items: ['Python', 'C++', 'C', 'Java', 'JavaScript', 'HTML', 'CSS', 'SQL'],
+  },
+  {
+    id: 'ai-ml',
+    label: 'AI / ML',
+    title: 'AI & ML Frameworks',
+    summary: 'Agentic workflows, LLM fine-tuning, vision, and modeling.',
     items: [
-      'JavaScript',
-      'Java',
-      'C++',
-      'C',
-      'R',
-      'Django',
-      'Flask',
-      'HTML5',
-      'CSS3',
-      'Tailwind CSS',
-      'PyQt',
-      'Tkinter',
+      'TensorFlow',
+      'PyTorch',
+      'Scikit-learn',
+      'LangChain',
+      'LangGraph',
+      'OpenCV',
+      'MediaPipe',
+      'Pandas',
+      'NumPy',
+      'LLM Fine-Tuning',
+      'Prompt Engineering',
+      'Agentic Workflows',
     ],
   },
   {
-    id: 'databases',
-    label: 'Databases',
-    title: 'Data & Cloud',
-    summary: 'Storage engines, cloud platforms, and deployment basics.',
+    id: 'web',
+    label: 'Web',
+    title: 'Web & Backend',
+    summary: 'Modern full-stack frameworks, APIs, and responsive UI.',
     items: [
-      'PostgreSQL',
-      'MySQL',
-      'SQLite',
-      'Oracle',
-      'Google Cloud',
-      'Firebase',
+      'Next.js',
+      'React.js',
+      'Node.js',
+      'Express.js',
+      'Flask',
+      'REST APIs',
+      'Tailwind CSS',
     ],
   },
   {
     id: 'tools',
     label: 'Tools',
-    title: 'Tools & Game Dev',
-    summary: 'Day-to-day engineering tools, design, and interactive Python engines.',
+    title: 'Tools, Databases & Concepts',
+    summary: 'Data stores, containers, analytics, and CS fundamentals.',
     items: [
+      'MongoDB',
+      'PostgreSQL',
+      'SQLite',
       'Git',
+      'GitHub',
       'Docker',
+      'Kubernetes',
       'Postman',
+      'Tableau',
       'Figma',
-      'VS Code',
-      'Pygame',
-      'Panda3D',
+      'DSA & OOP',
     ],
   },
 ];
 
-export const README_STAT_CARDS: StatCardAsset[] = [
+export const STAT_CARDS: StatCardAsset[] = [
   {
     id: 'github-stats',
     title: 'GitHub Overview',
@@ -240,7 +344,7 @@ export const README_STAT_CARDS: StatCardAsset[] = [
   {
     id: 'activity-graph',
     title: 'Contribution Activity',
-    subtitle: 'Served via the working Cloudflare Worker mirror',
+    subtitle: 'Rolling commit activity over recent months',
     imageUrl:
       'https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=Rishh2005&bg_color=0D1117&color=8B949E&line=26A641&point=39D353&area=true&area_color=0E4429&hide_border=false&border_color=21262D&radius=8&line_curve=natural&custom_title=Contribution%20Activity',
     href: 'https://github.com/Rishh2005',

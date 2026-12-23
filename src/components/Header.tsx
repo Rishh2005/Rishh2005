@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Magnetic } from './MagneticButton';
 import { PROFILE } from '../data/profileData';
@@ -13,9 +13,52 @@ const NAV_ITEMS = [
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState<string>('');
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    function handleScroll() {
+      setScrolled(window.scrollY > 24);
+      if (window.scrollY < 160) {
+        setActiveHref('');
+      }
+    }
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    const sections = NAV_ITEMS.map((item) =>
+      document.querySelector(item.href)
+    ).filter((el): el is Element => el !== null);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) {
+          setActiveHref(`#${visible[0].target.id}`);
+        }
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      observer.disconnect();
+    };
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#21262D] bg-[#0D1117]/88 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-50 border-b transition-colors duration-200 backdrop-blur-md ${
+        scrolled
+          ? 'border-[#30363D] bg-[#0D1117]/95'
+          : 'border-[#21262D] bg-[#0D1117]/82'
+      }`}
+    >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-6 lg:px-8">
         <a
           href="#top"
@@ -29,15 +72,29 @@ export function Header() {
           aria-label="Primary"
           className="hidden md:flex items-center gap-7 text-sm font-medium text-[#8B949E]"
         >
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="whitespace-nowrap shrink-0 transition-colors hover:text-[#E6EDF3] hover:underline underline-offset-8 decoration-[#39D353] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39D353] rounded"
-            >
-              {item.label}
-            </a>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeHref === item.href;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? 'true' : undefined}
+                className={`relative whitespace-nowrap shrink-0 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39D353] rounded ${
+                  isActive
+                    ? 'text-[#E6EDF3]'
+                    : 'hover:text-[#E6EDF3]'
+                }`}
+              >
+                {item.label}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute right-0 -bottom-0.5 left-0 h-[1.5px] origin-left bg-[#39D353] transition-transform duration-200 ${
+                    isActive ? 'scale-x-100' : 'scale-x-0'
+                  }`}
+                />
+              </a>
+            );
+          })}
         </nav>
 
         <div className="hidden md:flex items-center shrink-0">

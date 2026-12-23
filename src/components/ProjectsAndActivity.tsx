@@ -1,6 +1,11 @@
 import { useMemo, useState } from 'react';
 import { ArrowUpRight, BarChart3, RefreshCw, Search } from 'lucide-react';
-import { PROFILE, README_STAT_CARDS, type StatCardAsset } from '../data/profileData';
+import {
+  LEETCODE_SNAPSHOT,
+  PROFILE,
+  STAT_CARDS,
+  type StatCardAsset,
+} from '../data/profileData';
 import type { GitHubRepo, LanguageShare } from '../hooks/useGitHubData';
 import { Reveal } from './Reveal';
 
@@ -50,7 +55,7 @@ function ResilientStatImage({ card }: { card: StatCardAsset }) {
           <p className="text-sm text-[#8B949E]">{card.subtitle}</p>
         </div>
         <span className="mt-6 inline-flex items-center gap-1 text-xs font-medium text-[#39D353]">
-          Open on GitHub
+          Open Profile
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
         </span>
       </a>
@@ -72,7 +77,7 @@ function ResilientStatImage({ card }: { card: StatCardAsset }) {
           <p className="text-xs text-[#8B949E] truncate">{card.subtitle}</p>
         </div>
         <span className="inline-flex items-center gap-1 text-xs text-[#8B949E] group-hover:text-[#39D353] whitespace-nowrap shrink-0">
-          GitHub
+          Open
           <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
         </span>
       </div>
@@ -100,11 +105,15 @@ export function ProjectsAndActivity({
   const [query, setQuery] = useState('');
   const [sortBy, setSortBy] = useState<SortOption>('updated');
   const [showForks, setShowForks] = useState(false);
+  const [selectedLang, setSelectedLang] = useState<string | null>(null);
 
   const filteredRepos = useMemo(() => {
     const trimmed = query.trim().toLowerCase();
     return repos
       .filter((repo) => (showForks ? true : !repo.fork))
+      .filter((repo) =>
+        selectedLang ? repo.language === selectedLang : true
+      )
       .filter((repo) => {
         if (!trimmed) return true;
         return (
@@ -122,7 +131,29 @@ export function ProjectsAndActivity({
         );
       })
       .slice(0, 6);
-  }, [repos, query, sortBy, showForks]);
+  }, [repos, query, sortBy, showForks, selectedLang]);
+
+  function handleLanguageClick(language: string) {
+    setSelectedLang((prev) => (prev === language ? null : language));
+    const feedEl = document.getElementById('repo-feed');
+    if (feedEl && selectedLang !== language) {
+      feedEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function clearFilters() {
+    setQuery('');
+    setSelectedLang(null);
+    setShowForks(false);
+  }
+
+  const leetCodeCard: StatCardAsset = {
+    id: 'leetcode',
+    title: `LeetCode — @${PROFILE.leetcodeUsername}`,
+    subtitle: `${LEETCODE_SNAPSHOT.total} solved (${LEETCODE_SNAPSHOT.easy} Easy · ${LEETCODE_SNAPSHOT.medium} Medium · ${LEETCODE_SNAPSHOT.hard} Hard)`,
+    imageUrl: LEETCODE_SNAPSHOT.cardUrl,
+    href: PROFILE.leetcodeUrl,
+  };
 
   return (
     <>
@@ -132,30 +163,30 @@ export function ProjectsAndActivity({
       >
         <Reveal>
           <div className="max-w-2xl space-y-3">
-            <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#39D353]">
-              06. Live README Graphs
+            <p className="font-mono text-xs text-[#39D353]">
+              06. GitHub &amp; LeetCode Activity
             </p>
             <h2 className="font-display text-[clamp(2rem,4.5vw,3.4rem)] font-bold leading-[1.03] tracking-[-0.04em] text-[#E6EDF3]">
-              Fixed stats &amp; activity graphs.
+              Live stats, streaks &amp; problem solving.
             </h2>
-            <p className="text-sm leading-relaxed text-[#8B949E]">
-              Styled in official GitHub dark green shades (<span className="font-mono text-[#C9D1D9]">#0E4429 · #006D32 · #26A641 · #39D353</span>) and served via working endpoints.
-            </p>
           </div>
         </Reveal>
 
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
           <Reveal delayMs={40}>
-            <ResilientStatImage card={README_STAT_CARDS[0]} />
+            <ResilientStatImage card={STAT_CARDS[0]} />
           </Reveal>
           <Reveal delayMs={100}>
-            <ResilientStatImage card={README_STAT_CARDS[1]} />
+            <ResilientStatImage card={STAT_CARDS[1]} />
           </Reveal>
           <Reveal delayMs={140} className="md:col-span-2">
-            <ResilientStatImage card={README_STAT_CARDS[2]} />
+            <ResilientStatImage card={STAT_CARDS[2]} />
           </Reveal>
           <Reveal delayMs={180} className="md:col-span-2">
-            <ResilientStatImage card={README_STAT_CARDS[3]} />
+            <ResilientStatImage card={STAT_CARDS[3]} />
+          </Reveal>
+          <Reveal delayMs={220} className="md:col-span-2">
+            <ResilientStatImage card={leetCodeCard} />
           </Reveal>
         </div>
 
@@ -164,57 +195,92 @@ export function ProjectsAndActivity({
             <div className="mt-8 rounded-xl border border-[#21262D] bg-[#161B22] p-6 sm:p-8">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-display text-lg font-semibold text-[#E6EDF3]">
-                  Live Repository Language Breakdown
+                  Repository Language Breakdown
                 </h3>
                 <p className="text-xs text-[#8B949E]">
-                  Computed directly from public non-fork repositories
+                  Computed live from public non-fork repositories
                 </p>
               </div>
 
-              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {languageShares.map((item) => (
-                  <div key={item.language} className="space-y-2">
-                    <div className="flex items-baseline justify-between text-sm">
-                      <span className="font-medium text-[#C9D1D9]">
-                        {item.language}
-                      </span>
-                      <span className="font-mono text-xs text-[#8B949E] tabular-nums">
-                        {item.percentage}% ({item.count})
-                      </span>
-                    </div>
-                    <svg
-                      viewBox="0 0 100 4"
-                      preserveAspectRatio="none"
-                      className="h-1.5 w-full overflow-hidden rounded-full bg-[#21262D]"
-                      aria-hidden="true"
+              <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {languageShares.map((item) => {
+                  const isActive = selectedLang === item.language;
+                  return (
+                    <button
+                      key={item.language}
+                      type="button"
+                      onClick={() => handleLanguageClick(item.language)}
+                      aria-pressed={isActive}
+                      className={`group rounded-lg border p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39D353] ${
+                        isActive
+                          ? 'border-[#39D353] bg-[#0E4429]/60'
+                          : 'border-transparent hover:border-[#30363D] hover:bg-[#0D1117]/70'
+                      }`}
                     >
-                      <rect
-                        x="0"
-                        y="0"
-                        width={Math.max(4, item.percentage)}
-                        height="4"
-                        rx="2"
-                        fill="#26A641"
-                      />
-                    </svg>
-                  </div>
-                ))}
+                      <div className="flex items-baseline justify-between text-sm">
+                        <span
+                          className={`font-medium transition-colors ${
+                            isActive
+                              ? 'text-[#39D353]'
+                              : 'text-[#C9D1D9] group-hover:text-[#E6EDF3]'
+                          }`}
+                        >
+                          {item.language}
+                        </span>
+                        <span className="font-mono text-xs text-[#8B949E] tabular-nums">
+                          {item.percentage}% ({item.count})
+                        </span>
+                      </div>
+                      <svg
+                        viewBox="0 0 100 4"
+                        preserveAspectRatio="none"
+                        className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#21262D]"
+                        aria-hidden="true"
+                      >
+                        <rect
+                          x="0"
+                          y="0"
+                          width={Math.max(4, item.percentage)}
+                          height="4"
+                          rx="2"
+                          fill={isActive ? '#39D353' : '#26A641'}
+                        />
+                      </svg>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </Reveal>
         )}
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-16 lg:px-8 lg:py-24">
+      <section
+        id="repo-feed"
+        className="mx-auto max-w-6xl px-6 py-16 lg:px-8 lg:py-24"
+      >
         <Reveal>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-xl space-y-3">
-              <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#39D353]">
+              <p className="font-mono text-xs text-[#39D353]">
                 07. Open Source Feed
               </p>
               <h2 className="font-display text-3xl font-bold tracking-tight text-[#E6EDF3] sm:text-4xl">
                 Latest public repositories.
               </h2>
+              {selectedLang && (
+                <p className="text-xs text-[#8B949E]">
+                  Showing <span className="text-[#39D353] font-medium">{selectedLang}</span> repositories
+                  <span className="mx-2 text-[#30363D]" aria-hidden="true">·</span>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedLang(null)}
+                    className="underline decoration-[#30363D] underline-offset-4 transition-colors hover:text-[#E6EDF3] hover:decoration-[#39D353]"
+                  >
+                    Clear language
+                  </button>
+                </p>
+              )}
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
@@ -280,10 +346,10 @@ export function ProjectsAndActivity({
               {Array.from({ length: 6 }).map((_, index) => (
                 <div
                   key={index}
-                  className="h-40 rounded-xl border border-[#21262D] bg-[#161B22]/60 p-6"
+                  className="h-32 rounded-xl border border-[#21262D] bg-[#161B22]/60 p-6"
                 >
                   <div className="h-4 w-2/3 rounded bg-[#21262D]" />
-                  <div className="mt-4 h-3 w-full rounded bg-[#1C2128]" />
+                  <div className="mt-6 h-3 w-1/2 rounded bg-[#1C2128]" />
                 </div>
               ))}
             </div>
@@ -316,10 +382,17 @@ export function ProjectsAndActivity({
               </div>
             </div>
           ) : filteredRepos.length === 0 ? (
-            <div className="rounded-xl border border-[#21262D] bg-[#161B22] p-8 text-center">
+            <div className="flex flex-col items-center gap-4 rounded-xl border border-[#21262D] bg-[#161B22] p-8 text-center">
               <p className="text-sm text-[#8B949E]">
                 No repositories match your current filter.
               </p>
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="min-h-[38px] rounded-lg border border-[#30363D] bg-[#0D1117] px-4 py-1.5 text-xs font-medium text-[#E6EDF3] transition-colors hover:border-[#39D353]"
+              >
+                Clear filters
+              </button>
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -333,19 +406,14 @@ export function ProjectsAndActivity({
                     onMouseMove={handleSpotlightMove}
                     className="spotlight-card group flex h-full flex-col justify-between rounded-xl border border-[#21262D] bg-[#161B22] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#26A641]"
                   >
-                    <div className="space-y-3">
-                      <div className="flex items-start justify-between gap-3">
-                        <h3 className="font-display text-lg font-bold leading-snug text-[#E6EDF3] group-hover:text-[#39D353] truncate">
-                          {repo.name}
-                        </h3>
-                        <ArrowUpRight
-                          className="mt-1 h-4 w-4 shrink-0 text-[#6E7681] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#39D353]"
-                          aria-hidden="true"
-                        />
-                      </div>
-                      <p className="line-clamp-3 text-sm leading-relaxed text-[#8B949E]">
-                        {repo.description || 'Repository hosted on GitHub under @Rishh2005.'}
-                      </p>
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="font-display text-lg font-bold leading-snug text-[#E6EDF3] group-hover:text-[#39D353] truncate">
+                        {repo.name}
+                      </h3>
+                      <ArrowUpRight
+                        className="mt-1 h-4 w-4 shrink-0 text-[#6E7681] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#39D353]"
+                        aria-hidden="true"
+                      />
                     </div>
 
                     <p className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-[#8B949E] tabular-nums">
