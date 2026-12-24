@@ -20,9 +20,7 @@
 <p>
   <img src="https://komarev.com/ghpvc/?username=Rishh2005&label=views&color=238636&style=flat-square" alt="Profile views" />
   &nbsp;
-  <a href="https://github.com/Rishh2005">
-    <img src="https://img.shields.io/badge/GSSoC_%2726-Top_2_National-0E4429?style=flat-square&labelColor=161B22&color=26A641" alt="GSSoC 2026 Top 2 National" />
-  </a>
+  <img src="https://img.shields.io/badge/GSSoC_%2726-Top_2_National-0E4429?style=flat-square&labelColor=161B22&color=26A641" alt="GSSoC 2026 Top 2 National" />
   &nbsp;
   <a href="https://leetcode.com/u/Rishabh1913/">
     <img src="https://img.shields.io/badge/LeetCode-77_Solved-161B22?style=flat-square&logo=leetcode&logoColor=39D353&color=006D32" alt="LeetCode 77 Solved" />
@@ -41,11 +39,11 @@ I build GenAI workflows, agentic systems, computer vision tools, and full-stack 
 
 | Period | Role | Organization | Type · Location |
 | :--- | :--- | :--- | :--- |
-| **Dec 2026 – Present** | AI Content Reviewer | **Miraquill (Formerly Mirakee)** | Internship · Remote |
-| **Aug 2026 – Nov 2026** | AI &amp; Machine Learning | **Curelex Healthtech** | Internship · Prayagraj, Remote |
+| **Dec 2026 – Present** | AI Content Reviewer | **Miraquill (formerly Mirakee)** | Internship · Remote |
+| **Aug 2026 – Nov 2026** | AI & Machine Learning | **Curelex Healthtech** | Internship · Prayagraj, Remote |
 | **Jul 2026 – Oct 2026** | Artificial Intelligence Intern | **FlyRank AI** | Internship · Remote |
 | **May 2026 – Oct 2026** | Contributor *(Rank 2, AI Agent Track)* | **GirlScript Summer of Code** | Part-time · Delhi, Remote |
-| **Jul 2025 – Aug 2025** | AI &amp; Sustainability Intern | **1M1B (1 Million for 1 Billion)** | Internship · Remote |
+| **Jul 2025 – Aug 2025** | AI & Sustainability Intern | **1M1B (1 Million for 1 Billion)** | Internship · Remote |
 | **Jun 2025 – Jul 2025** | Web Developer | **BOOST STAR Experts** | Internship · Chhattisgarh, Remote |
 
 ---
@@ -56,18 +54,14 @@ I build GenAI workflows, agentic systems, computer vision tools, and full-stack 
   <tr>
     <td width="50%" align="center">
       <br />
-      <a href="https://github.com/Rishh2005/Candidate-Screener">
-        <strong>01 · Candidate Screener</strong>
-      </a>
+      <a href="https://github.com/Rishh2005/Candidate-Screener"><strong>01 · Candidate Screener</strong></a>
       <br /><br />
       <sub>Automated Hiring &nbsp;·&nbsp; Python · Flask · ML · Docker</sub>
       <br /><br />
     </td>
     <td width="50%" align="center">
       <br />
-      <a href="https://github.com/Rishh2005/CompostIQ">
-        <strong>02 · CompostIQ</strong>
-      </a>
+      <a href="https://github.com/Rishh2005/CompostIQ"><strong>02 · CompostIQ</strong></a>
       <br /><br />
       <sub>AI Waste Analytics &nbsp;·&nbsp; Python · LLM · Tableau</sub>
       <br /><br />
@@ -76,18 +70,14 @@ I build GenAI workflows, agentic systems, computer vision tools, and full-stack 
   <tr>
     <td width="50%" align="center">
       <br />
-      <a href="https://github.com/Rishh2005/Medicard">
-        <strong>03 · MediCard</strong>
-      </a>
+      <a href="https://github.com/Rishh2005/Medicard"><strong>03 · MediCard</strong></a>
       <br /><br />
       <sub>Healthcare AI &nbsp;·&nbsp; React.js · Python · Maps API</sub>
       <br /><br />
     </td>
     <td width="50%" align="center">
       <br />
-      <a href="https://github.com/Rishh2005/Eco-Track">
-        <strong>04 · Eco Track</strong>
-      </a>
+      <a href="https://github.com/Rishh2005/Eco-Track"><strong>04 · Eco Track</strong></a>
       <br /><br />
       <sub>Industrial Safety &nbsp;·&nbsp; React.js · Flask · SQLite</sub>
       <br /><br />
@@ -109,26 +99,26 @@ I build GenAI workflows, agentic systems, computer vision tools, and full-stack 
       <img src="https://img.shields.io/badge/Java-161B22?style=flat-square&logo=openjdk&logoColor=39D353" alt="Java" />
       <img src="https://img.shields.io/badge/JavaScript-161B22?style=flat-square&logo=javascript&logoColor=39D353" alt="JavaScript" />
       <img src="https://img.shields.io/badge/R-161B22?style=flat-square&logo=r&logoColor=39D353" alt="R" />
-      <img src="https://img.shields.io/badge/SQL-161B22?style=flat-square&color=0E4429" alt="SQL" />
+      <img src="https://img.shields.io/badge/SQL-161B22?style=flat-square&logo=postgresql&logoColor=39D353" alt="SQL" />
     </td>
   </tr>
   <tr>
-    <td><strong>AI &amp; ML</strong></td>
+    <td><strong>AI & ML</strong></td>
     <td>
       <img src="https://img.shields.io/badge/PyTorch-161B22?style=flat-square&logo=pytorch&logoColor=39D353" alt="PyTorch" />
       <img src="https://img.shields.io/badge/TensorFlow-161B22?style=flat-square&logo=tensorflow&logoColor=39D353" alt="TensorFlow" />
       <img src="https://img.shields.io/badge/scikit--learn-161B22?style=flat-square&logo=scikitlearn&logoColor=39D353" alt="scikit-learn" />
       <img src="https://img.shields.io/badge/LangChain-161B22?style=flat-square&logo=langchain&logoColor=39D353" alt="LangChain" />
-      <img src="https://img.shields.io/badge/LangGraph-161B22?style=flat-square&logo=langgraph&logoColor=39D353" alt="LangGraph" />
+      <img src="https://img.shields.io/badge/LangGraph-161B22?style=flat-square&color=0E4429" alt="LangGraph" />
       <img src="https://img.shields.io/badge/OpenCV-161B22?style=flat-square&logo=opencv&logoColor=39D353" alt="OpenCV" />
-      <img src="https://img.shields.io/badge/MediaPipe-161B22?style=flat-square&logo=mediapipe&logoColor=39D353" alt="MediaPipe" />
+      <img src="https://img.shields.io/badge/MediaPipe-161B22?style=flat-square&color=0E4429" alt="MediaPipe" />
       <img src="https://img.shields.io/badge/Pandas-161B22?style=flat-square&logo=pandas&logoColor=39D353" alt="Pandas" />
       <img src="https://img.shields.io/badge/NumPy-161B22?style=flat-square&logo=numpy&logoColor=39D353" alt="NumPy" />
       <img src="https://img.shields.io/badge/Jupyter-161B22?style=flat-square&logo=jupyter&logoColor=39D353" alt="Jupyter" />
     </td>
   </tr>
   <tr>
-    <td><strong>Web &amp; Backend</strong></td>
+    <td><strong>Web & Backend</strong></td>
     <td>
       <img src="https://img.shields.io/badge/Next.js-161B22?style=flat-square&logo=nextdotjs&logoColor=39D353" alt="Next.js" />
       <img src="https://img.shields.io/badge/React.js-161B22?style=flat-square&logo=react&logoColor=39D353" alt="React.js" />
@@ -138,93 +128,61 @@ I build GenAI workflows, agentic systems, computer vision tools, and full-stack 
       <img src="https://img.shields.io/badge/Django-161B22?style=flat-square&logo=django&logoColor=39D353" alt="Django" />
       <img src="https://img.shields.io/badge/Tailwind_CSS-161B22?style=flat-square&logo=tailwindcss&logoColor=39D353" alt="Tailwind CSS" />
       <img src="https://img.shields.io/badge/HTML5-161B22?style=flat-square&logo=html5&logoColor=39D353" alt="HTML5" />
-      <img src="https://img.shields.io/badge/CSS3-161B22?style=flat-square&logo=css&logoColor=39D353" alt="CSS3" />
+      <img src="https://img.shields.io/badge/CSS3-161B22?style=flat-square&logo=css3&logoColor=39D353" alt="CSS3" />
       <img src="https://img.shields.io/badge/PyQt-161B22?style=flat-square&logo=qt&logoColor=39D353" alt="PyQt" />
     </td>
   </tr>
   <tr>
-    <td><strong>Data &amp; DevOps</strong></td>
+    <td><strong>Data & DevOps</strong></td>
     <td>
       <img src="https://img.shields.io/badge/MongoDB-161B22?style=flat-square&logo=mongodb&logoColor=39D353" alt="MongoDB" />
       <img src="https://img.shields.io/badge/PostgreSQL-161B22?style=flat-square&logo=postgresql&logoColor=39D353" alt="PostgreSQL" />
       <img src="https://img.shields.io/badge/MySQL-161B22?style=flat-square&logo=mysql&logoColor=39D353" alt="MySQL" />
       <img src="https://img.shields.io/badge/SQLite-161B22?style=flat-square&logo=sqlite&logoColor=39D353" alt="SQLite" />
-      <img src="https://img.shields.io/badge/Oracle-161B22?style=flat-square" alt="Oracle" />
+      <img src="https://img.shields.io/badge/Oracle-161B22?style=flat-square&color=0E4429" alt="Oracle" />
       <img src="https://img.shields.io/badge/Docker-161B22?style=flat-square&logo=docker&logoColor=39D353" alt="Docker" />
-      <img src="https://img.shields.io/badge/Kubernetes-161B22?style=flat-square" alt="Kubernetes" />
+      <img src="https://img.shields.io/badge/Kubernetes-161B22?style=flat-square&logo=kubernetes&logoColor=39D353" alt="Kubernetes" />
       <img src="https://img.shields.io/badge/Git-161B22?style=flat-square&logo=git&logoColor=39D353" alt="Git" />
       <img src="https://img.shields.io/badge/Google_Cloud-161B22?style=flat-square&logo=googlecloud&logoColor=39D353" alt="Google Cloud" />
       <img src="https://img.shields.io/badge/Firebase-161B22?style=flat-square&logo=firebase&logoColor=39D353" alt="Firebase" />
       <img src="https://img.shields.io/badge/Postman-161B22?style=flat-square&logo=postman&logoColor=39D353" alt="Postman" />
-      <img src="https://img.shields.io/badge/Tableau-161B22?style=flat-square" alt="Tableau" />
+      <img src="https://img.shields.io/badge/Tableau-161B22?style=flat-square&logo=tableau&logoColor=39D353" alt="Tableau" />
       <img src="https://img.shields.io/badge/Figma-161B22?style=flat-square&logo=figma&logoColor=39D353" alt="Figma" />
-      <img src="https://img.shields.io/badge/VS_Code-161B22?style=flat-square" alt="VS Code" />
+      <img src="https://img.shields.io/badge/VS_Code-161B22?style=flat-square&color=0E4429" alt="VS Code" />
     </td>
   </tr>
 </table>
 
 ---
 
-### GitHub &amp; LeetCode Activity
+### GitHub Activity
+
+<!--
+  These cards are SVG files generated by the "Profile cards" GitHub Action
+  (.github/workflows/profile-cards.yml) and committed to this repo, so they
+  don't depend on any hosted service that can go down or hit rate limits.
+-->
 
 <div align="center">
 
-<a href="https://github.com/Rishh2005">
-  <img
-    height="170"
-    src="https://github-readme-stats-fast.vercel.app/api?username=Rishh2005&show_icons=true&count_private=true&include_all_commits=true&bg_color=0D1117&title_color=39D353&text_color=C9D1D9&icon_color=26A641&border_color=21262D&border_radius=8&custom_title=GitHub%20Overview"
-    alt="Rishabh Jain GitHub Overview"
-  />
-</a>
-&nbsp;
-<a href="https://github.com/Rishh2005">
-  <img
-    height="170"
-    src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=Rishh2005&layout=compact&langs_count=8&bg_color=0D1117&title_color=39D353&text_color=C9D1D9&border_color=21262D&border_radius=8&custom_title=Top%20Languages"
-    alt="Top Languages"
-  />
-</a>
+<img width="49%" src="./profile-summary-card-output/merko/0-profile-details.svg" alt="GitHub profile details" />
+<img width="49%" src="./profile-summary-card-output/merko/3-stats.svg" alt="GitHub stats" />
 
-<br /><br />
+<img width="49%" src="./profile-summary-card-output/merko/1-repos-per-language.svg" alt="Repos per language" />
+<img width="49%" src="./profile-summary-card-output/merko/2-most-commit-language.svg" alt="Most committed languages" />
 
-<a href="https://github.com/Rishh2005">
-  <img
-    width="100%"
-    src="https://streak-stats.demolab.com?user=Rishh2005&background=0D1117&border=21262D&stroke=21262D&ring=26A641&fire=39D353&currStreakNum=E6EDF3&currStreakLabel=39D353&sideNums=E6EDF3&sideLabels=8B949E&dates=6E7681&border_radius=8"
-    alt="GitHub Streak Stats"
-  />
-</a>
-
-<br /><br />
-
-<a href="https://github.com/Rishh2005">
-  <img
-    width="100%"
-    src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=Rishh2005&bg_color=0D1117&color=8B949E&line=26A641&point=39D353&area=true&area_color=0E4429&hide_border=false&border_color=21262D&radius=8&line_curve=natural&custom_title=Contribution%20Activity"
-    alt="Contribution Activity Graph"
-  />
-</a>
-
-<br /><br />
-
-<a href="https://leetcode.com/u/Rishabh1913/">
-  <img
-    width="82%"
-    src="https://leetcard.jacoblin.cool/Rishabh1913?theme=dark&font=DM%20Mono&ext=heatmap"
-    alt="LeetCode Stats and Heatmap"
-  />
-</a>
+<img width="60%" src="./profile-summary-card-output/merko/4-productive-time.svg" alt="Productive time of day" />
 
 </div>
 
 ---
 
-### Education &amp; Credentials
+### Education & Credentials
 
-- **Teerthanker Mahaveer University, Moradabad** — B.Tech in Computer Science *(AI, Machine Learning &amp; Deep Learning)* · 2023 – 2027 · CGPA **7.8 / 10**
+- **Teerthanker Mahaveer University, Moradabad** — B.Tech in Computer Science *(AI, Machine Learning & Deep Learning)* · 2023 – 2027 · CGPA **7.8 / 10**
 - **GirlScript Summer of Code (GSSoC 2026)** — Top 2 National Rank *(AI Agent Track)* among 5,000 participants
-- **Hackathons &amp; Leadership** — Team Lead (*Code With Bugs*) · 40+ national hackathons · Smart India Hackathon &amp; EY Techathon Finalist · Algorand Global Semi-Finalist
-- **Certifications** — Generative AI *(Microsoft &amp; LinkedIn · Google Gen AI Academy)* · Neural Networks &amp; ML *(IBM)* · Python Essentials 1 &amp; 2 *(Cisco)*
+- **Hackathons & Leadership** — Team Lead (*Code With Bugs*) · 40+ national hackathons · Smart India Hackathon & EY Techathon Finalist · Algorand Global Semi-Finalist
+- **Certifications** — Generative AI *(Microsoft & LinkedIn · Google Gen AI Academy)* · Neural Networks & ML *(IBM)* · Python Essentials 1 & 2 *(Cisco)*
 
 ---
 
