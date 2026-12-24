@@ -6,6 +6,7 @@ import { Hero } from './components/Hero';
 import { MarqueeRibbon } from './components/MarqueeRibbon';
 import { ExperienceSection } from './components/ExperienceSection';
 import { FeaturedProjectsSection } from './components/FeaturedProjectsSection';
+import { LiveProjectsReel } from './components/LiveProjectsReel';
 import { StackSection } from './components/StackSection';
 import { EducationHonorsSection } from './components/EducationHonorsSection';
 import { ProjectsAndActivity } from './components/ProjectsAndActivity';
@@ -32,6 +33,7 @@ export function App() {
         <MarqueeRibbon />
         <ExperienceSection />
         <FeaturedProjectsSection repos={repos} />
+        <LiveProjectsReel repos={repos} />
         <StackSection />
         <EducationHonorsSection />
         <ProjectsAndActivity

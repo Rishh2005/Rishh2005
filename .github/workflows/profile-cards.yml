@@ -2,8 +2,13 @@ name: Profile cards
 
 on:
   schedule:
-    - cron: "0 0 * * *"      # once a day
+    - cron: "0 0 * * *"      # once a day (UTC midnight)
   workflow_dispatch:         # lets you run it manually from the Actions tab
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/profile-cards.yml"
 
 permissions:
   contents: write

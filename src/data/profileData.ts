@@ -32,6 +32,21 @@ export interface FeaturedProject {
   url: string;
 }
 
+export interface LiveProject {
+  id: string;
+  track: string;
+  title: string;
+  category: string;
+  domain: string;
+  liveUrl: string;
+  repoUrl?: string;
+  repoName?: string;
+  language: string;
+  accentHex: string;
+  previewMode?: 'iframe' | 'poster';
+  tagline?: string;
+}
+
 export interface HonorItem {
   title: string;
   detail: string;
@@ -180,6 +195,115 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     title: 'Eco Track',
     tags: ['React.js', 'Flask', 'SQLite'],
     url: 'https://github.com/Rishh2005/Eco-Track',
+  },
+];
+
+export const LIVE_PROJECTS: LiveProject[] = [
+  {
+    id: 'healthconnect',
+    track: 'A1',
+    title: 'HealthConnect',
+    category: 'Healthcare Platform',
+    domain: 'healthconnect-3.vercel.app',
+    liveUrl: 'https://healthconnect-3.vercel.app',
+    repoUrl: 'https://github.com/Rishh2005/Healthconnect-system',
+    repoName: 'Healthconnect-system',
+    language: 'TypeScript',
+    accentHex: '#39D353',
+  },
+  {
+    id: 'candidate-screener',
+    track: 'A2',
+    title: 'Candidate Screener',
+    category: 'Automated Hiring',
+    domain: 'candidate-screener.streamlit.app',
+    liveUrl: 'https://candidate-screener.streamlit.app/',
+    repoUrl: 'https://github.com/Rishh2005/Candidate-Screener',
+    repoName: 'Candidate-Screener',
+    language: 'Python',
+    accentHex: '#39D353',
+    previewMode: 'poster',
+    tagline: 'ML resume parser, shortlisting pipeline & interview scheduler.',
+  },
+  {
+    id: 'medicard',
+    track: 'A3',
+    title: 'MediCard',
+    category: 'Cross-Border Healthcare',
+    domain: 'medixcard.netlify.app',
+    liveUrl: 'https://medixcard.netlify.app',
+    repoUrl: 'https://github.com/Rishh2005/Medicard',
+    repoName: 'Medicard',
+    language: 'TypeScript',
+    accentHex: '#26A641',
+    previewMode: 'poster',
+    tagline: 'AI medical navigation & HL7 FHIR interoperable health identity.',
+  },
+  {
+    id: 'veera-fragrances',
+    track: 'A4',
+    title: 'Veera Fragrances',
+    category: 'E-Commerce & Brand',
+    domain: 'veera-xi.vercel.app',
+    liveUrl: 'https://veera-xi.vercel.app',
+    language: 'Web',
+    accentHex: '#39D353',
+  },
+  {
+    id: 'paryati',
+    track: 'A5',
+    title: 'Paryati',
+    category: 'Cultural Travel',
+    domain: 'paryati.lovable.app',
+    liveUrl: 'https://paryati.lovable.app',
+    language: 'React',
+    accentHex: '#26A641',
+  },
+  {
+    id: 'pixel-dash',
+    track: 'A6',
+    title: 'Pixel Dash',
+    category: 'Retro Platformer',
+    domain: 'make-playable-worlds.lovable.app',
+    liveUrl: 'https://make-playable-worlds.lovable.app',
+    language: 'Game',
+    accentHex: '#39D353',
+  },
+  {
+    id: 'paper-throw',
+    track: 'A7',
+    title: 'Paper Throw',
+    category: 'Arcade Web Game',
+    domain: 'corporate-trash.netlify.app',
+    liveUrl: 'https://corporate-trash.netlify.app/',
+    repoUrl: 'https://github.com/Rishh2005/Paper-Throw',
+    repoName: 'Paper-Throw',
+    language: 'HTML / JS',
+    accentHex: '#26A641',
+  },
+  {
+    id: 'kidrove',
+    track: 'A8',
+    title: 'KidRove',
+    category: 'AI & Robotics EdTech',
+    domain: 'internship-task-eight-orpin.vercel.app',
+    liveUrl: 'https://internship-task-eight-orpin.vercel.app/',
+    repoUrl: 'https://github.com/Rishh2005/Kid-Drove-Redesign-task',
+    repoName: 'Kid-Drove-Redesign-task',
+    language: 'TypeScript',
+    accentHex: '#39D353',
+  },
+  {
+    id: 'flower-for-you',
+    track: 'A9',
+    title: 'Flower For You',
+    category: 'Interactive Canvas',
+    domain: 'flower-wand-garden-main.vercel.app',
+    liveUrl: 'https://flower-wand-garden-main.vercel.app/',
+    repoUrl: 'https://github.com/Rishh2005/Flower-For-You',
+    repoName: 'Flower-For-You',
+    language: 'TypeScript',
+    accentHex: '#26A641',
   },
 ];
 
