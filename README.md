@@ -37,27 +37,11 @@ I build GenAI workflows, agentic systems, computer vision tools, and full-stack 
 
 ---
 
-### Live Working Projects
-
-| Project | Stack | Links |
-| :--- | :--- | :--- |
-| **HealthConnect** — Connected healthcare management system | TypeScript · React · Vercel | [Live App](https://healthconnect-3.vercel.app) · [Source](https://github.com/Rishh2005/Healthconnect-system) |
-| **Candidate Screener** — Automated hiring &amp; assessment pipeline | Python · Flask · ML · Streamlit | [Live App](https://candidate-screener.streamlit.app/) · [Source](https://github.com/Rishh2005/Candidate-Screener) |
-| **MediCard** — Cross-border AI healthcare &amp; FHIR identity | TypeScript · AI · Netlify | [Live App](https://medixcard.netlify.app) · [Source](https://github.com/Rishh2005/Medicard) |
-| **Veera Fragrances** — Modern fragrance storefront | Web · Vercel | [Live App](https://veera-xi.vercel.app) |
-| **Paryati** — Slow journeys through Indian culture | React · Lovable | [Live App](https://paryati.lovable.app) |
-| **Pixel Dash** — Retro side-scrolling platformer game | Web Game · Lovable | [Live App](https://make-playable-worlds.lovable.app) |
-| **Paper Throw** — Corporate arcade web game | HTML · JS · Netlify | [Live App](https://corporate-trash.netlify.app/) · [Source](https://github.com/Rishh2005/Paper-Throw) |
-| **KidRove** — AI &amp; robotics workshop platform | TypeScript · Web · Vercel | [Live App](https://internship-task-eight-orpin.vercel.app/) · [Source](https://github.com/Rishh2005/Kid-Drove-Redesign-task) |
-| **Flower For You** — Interactive generative botanical web app | TypeScript · Canvas · Vercel | [Live App](https://flower-wand-garden-main.vercel.app/) · [Source](https://github.com/Rishh2005/Flower-For-You) |
-
----
-
 ### Experience
 
 | Period | Role | Organization | Type · Location |
 | :--- | :--- | :--- | :--- |
-| **Dec 2026 – Present** | AI Content Reviewer | **Miraquill (formerly Mirakee)** | Internship · Remote |
+| **Dec 2026 – Present** | AI Content Reviewer | **Miraquill (Formerly Mirakee)** | Internship · Remote |
 | **Aug 2026 – Nov 2026** | AI &amp; Machine Learning | **Curelex Healthtech** | Internship · Prayagraj, Remote |
 | **Jul 2026 – Oct 2026** | Artificial Intelligence Intern | **FlyRank AI** | Internship · Remote |
 | **May 2026 – Oct 2026** | Contributor *(Rank 2, AI Agent Track)* | **GirlScript Summer of Code** | Part-time · Delhi, Remote |
@@ -66,20 +50,24 @@ I build GenAI workflows, agentic systems, computer vision tools, and full-stack 
 
 ---
 
-### Selected Repositories
+### Selected Projects
 
 <table>
   <tr>
     <td width="50%" align="center">
       <br />
-      <a href="https://github.com/Rishh2005/Candidate-Screener"><strong>01 · Candidate Screener</strong></a>
+      <a href="https://github.com/Rishh2005/Candidate-Screener">
+        <strong>01 · Candidate Screener</strong>
+      </a>
       <br /><br />
       <sub>Automated Hiring &nbsp;·&nbsp; Python · Flask · ML · Docker</sub>
       <br /><br />
     </td>
     <td width="50%" align="center">
       <br />
-      <a href="https://github.com/Rishh2005/CompostIQ"><strong>02 · CompostIQ</strong></a>
+      <a href="https://github.com/Rishh2005/CompostIQ">
+        <strong>02 · CompostIQ</strong>
+      </a>
       <br /><br />
       <sub>AI Waste Analytics &nbsp;·&nbsp; Python · LLM · Tableau</sub>
       <br /><br />
@@ -88,14 +76,18 @@ I build GenAI workflows, agentic systems, computer vision tools, and full-stack 
   <tr>
     <td width="50%" align="center">
       <br />
-      <a href="https://github.com/Rishh2005/Medicard"><strong>03 · MediCard</strong></a>
+      <a href="https://github.com/Rishh2005/Medicard">
+        <strong>03 · MediCard</strong>
+      </a>
       <br /><br />
       <sub>Healthcare AI &nbsp;·&nbsp; React.js · Python · Maps API</sub>
       <br /><br />
     </td>
     <td width="50%" align="center">
       <br />
-      <a href="https://github.com/Rishh2005/Eco-Track"><strong>04 · Eco Track</strong></a>
+      <a href="https://github.com/Rishh2005/Eco-Track">
+        <strong>04 · Eco Track</strong>
+      </a>
       <br /><br />
       <sub>Industrial Safety &nbsp;·&nbsp; React.js · Flask · SQLite</sub>
       <br /><br />
@@ -117,7 +109,7 @@ I build GenAI workflows, agentic systems, computer vision tools, and full-stack 
       <img src="https://img.shields.io/badge/Java-161B22?style=flat-square&logo=openjdk&logoColor=39D353" alt="Java" />
       <img src="https://img.shields.io/badge/JavaScript-161B22?style=flat-square&logo=javascript&logoColor=39D353" alt="JavaScript" />
       <img src="https://img.shields.io/badge/R-161B22?style=flat-square&logo=r&logoColor=39D353" alt="R" />
-      <img src="https://img.shields.io/badge/SQL-161B22?style=flat-square&logo=postgresql&logoColor=39D353" alt="SQL" />
+      <img src="https://img.shields.io/badge/SQL-161B22?style=flat-square&color=0E4429" alt="SQL" />
     </td>
   </tr>
   <tr>
@@ -146,7 +138,7 @@ I build GenAI workflows, agentic systems, computer vision tools, and full-stack 
       <img src="https://img.shields.io/badge/Django-161B22?style=flat-square&logo=django&logoColor=39D353" alt="Django" />
       <img src="https://img.shields.io/badge/Tailwind_CSS-161B22?style=flat-square&logo=tailwindcss&logoColor=39D353" alt="Tailwind CSS" />
       <img src="https://img.shields.io/badge/HTML5-161B22?style=flat-square&logo=html5&logoColor=39D353" alt="HTML5" />
-      <img src="https://img.shields.io/badge/CSS-161B22?style=flat-square&logo=css&logoColor=39D353" alt="CSS" />
+      <img src="https://img.shields.io/badge/CSS3-161B22?style=flat-square&logo=css&logoColor=39D353" alt="CSS3" />
       <img src="https://img.shields.io/badge/PyQt-161B22?style=flat-square&logo=qt&logoColor=39D353" alt="PyQt" />
     </td>
   </tr>
@@ -157,16 +149,16 @@ I build GenAI workflows, agentic systems, computer vision tools, and full-stack 
       <img src="https://img.shields.io/badge/PostgreSQL-161B22?style=flat-square&logo=postgresql&logoColor=39D353" alt="PostgreSQL" />
       <img src="https://img.shields.io/badge/MySQL-161B22?style=flat-square&logo=mysql&logoColor=39D353" alt="MySQL" />
       <img src="https://img.shields.io/badge/SQLite-161B22?style=flat-square&logo=sqlite&logoColor=39D353" alt="SQLite" />
-      <img src="https://img.shields.io/badge/Oracle-161B22?style=flat-square&color=0E4429" alt="Oracle" />
+      <img src="https://img.shields.io/badge/Oracle-161B22?style=flat-square" alt="Oracle" />
       <img src="https://img.shields.io/badge/Docker-161B22?style=flat-square&logo=docker&logoColor=39D353" alt="Docker" />
-      <img src="https://img.shields.io/badge/Kubernetes-161B22?style=flat-square&logo=kubernetes&logoColor=39D353" alt="Kubernetes" />
+      <img src="https://img.shields.io/badge/Kubernetes-161B22?style=flat-square" alt="Kubernetes" />
       <img src="https://img.shields.io/badge/Git-161B22?style=flat-square&logo=git&logoColor=39D353" alt="Git" />
       <img src="https://img.shields.io/badge/Google_Cloud-161B22?style=flat-square&logo=googlecloud&logoColor=39D353" alt="Google Cloud" />
       <img src="https://img.shields.io/badge/Firebase-161B22?style=flat-square&logo=firebase&logoColor=39D353" alt="Firebase" />
       <img src="https://img.shields.io/badge/Postman-161B22?style=flat-square&logo=postman&logoColor=39D353" alt="Postman" />
-      <img src="https://img.shields.io/badge/Tableau-161B22?style=flat-square&color=0E4429" alt="Tableau" />
+      <img src="https://img.shields.io/badge/Tableau-161B22?style=flat-square" alt="Tableau" />
       <img src="https://img.shields.io/badge/Figma-161B22?style=flat-square&logo=figma&logoColor=39D353" alt="Figma" />
-      <img src="https://img.shields.io/badge/VS_Code-161B22?style=flat-square&color=0E4429" alt="VS Code" />
+      <img src="https://img.shields.io/badge/VS_Code-161B22?style=flat-square" alt="VS Code" />
     </td>
   </tr>
 </table>
@@ -222,16 +214,6 @@ I build GenAI workflows, agentic systems, computer vision tools, and full-stack 
     alt="LeetCode Stats and Heatmap"
   />
 </a>
-
-<!--
-  After running the "Profile cards" GitHub Action (.github/workflows/profile-cards.yml),
-  you can also embed the repo-hosted summary SVGs generated inside profile-summary-card-output/:
-  <img width="49%" src="./profile-summary-card-output/merko/0-profile-details.svg" alt="GitHub profile details" />
-  <img width="49%" src="./profile-summary-card-output/merko/3-stats.svg" alt="GitHub stats" />
-  <img width="49%" src="./profile-summary-card-output/merko/1-repos-per-language.svg" alt="Repos per language" />
-  <img width="49%" src="./profile-summary-card-output/merko/2-most-commit-language.svg" alt="Most committed languages" />
-  <img width="60%" src="./profile-summary-card-output/merko/4-productive-time.svg" alt="Productive time of day" />
--->
 
 </div>
 
