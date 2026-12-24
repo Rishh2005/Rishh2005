@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react';
+import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { CustomCursor } from './components/CustomCursor';
 import { ScrollProgress } from './components/ScrollProgress';
 import { Header } from './components/Header';
@@ -17,17 +16,6 @@ import { useGitHubData } from './hooks/useGitHubData';
 export function App() {
   const { user, repos, languageShares, totalStars, loading, error, retry } =
     useGitHubData(PROFILE.username);
-  const [copiedFooter, setCopiedFooter] = useState(false);
-
-  async function handleCopyEmail() {
-    try {
-      await navigator.clipboard.writeText(PROFILE.email);
-      setCopiedFooter(true);
-      window.setTimeout(() => setCopiedFooter(false), 2000);
-    } catch {
-      setCopiedFooter(false);
-    }
-  }
 
   return (
     <div className="relative min-h-screen bg-[#0D1117] text-[#E6EDF3]">
@@ -79,24 +67,6 @@ export function App() {
                 >
                   {PROFILE.email}
                 </a>
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  aria-label="Copy email address"
-                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#21262D] bg-[#161B22] px-3 py-1.5 text-xs font-medium text-[#C9D1D9] whitespace-nowrap transition-colors hover:border-[#39D353] hover:text-[#E6EDF3]"
-                >
-                  {copiedFooter ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-[#39D353]" aria-hidden="true" />
-                      <span className="text-[#39D353]">Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
                 <a
                   href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
                   className="transition-colors hover:text-[#E6EDF3] tabular-nums"
