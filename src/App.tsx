@@ -10,6 +10,7 @@ import { LiveProjectsReel } from './components/LiveProjectsReel';
 import { StackSection } from './components/StackSection';
 import { EducationHonorsSection } from './components/EducationHonorsSection';
 import { ProjectsAndActivity } from './components/ProjectsAndActivity';
+import { PortfolioChatbot } from './components/PortfolioChatbot';
 import { Reveal } from './components/Reveal';
 import { PROFILE, SOCIAL_LINKS } from './data/profileData';
 import { useGitHubData } from './hooks/useGitHubData';
@@ -113,6 +114,7 @@ export function App() {
           </div>
         </div>
       </footer>
+      <PortfolioChatbot />
     </div>
   );
 }

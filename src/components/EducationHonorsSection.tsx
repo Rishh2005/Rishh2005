@@ -62,15 +62,15 @@ export function EducationHonorsSection() {
           <Reveal className="lg:col-span-5">
             <div
               data-cursor="Top 2"
-              className="card-sheen rounded-2xl border border-[#39D353] bg-[#39D353] p-6 text-[#0D1117] shadow-[0_24px_60px_-28px_rgba(57,211,83,0.55)] transition-transform duration-300 ease-out hover:-rotate-1 hover:scale-[1.02] sm:p-10"
+              className="card-sheen w-full overflow-hidden rounded-2xl border border-[#39D353] bg-[#39D353] p-6 text-[#0D1117] shadow-[0_24px_60px_-28px_rgba(57,211,83,0.55)] transition-transform duration-300 ease-out hover:-rotate-1 hover:scale-[1.015] sm:p-8 lg:p-9"
             >
-              <p className="font-mono text-xs text-[#0E4429]">
+              <p className="font-mono text-xs font-medium text-[#0E4429]">
                 GSSoC 2026 · AI Agent Track
               </p>
-              <p className="mt-4 font-display text-[clamp(2.3rem,8vw,4.5rem)] font-extrabold leading-[0.95] tracking-[-0.04em]">
+              <p className="mt-3 font-display text-[clamp(2rem,3.6vw,3.35rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-balance break-words">
                 Top 2 National
               </p>
-              <p className="mt-4 text-sm font-medium text-[#0A2F1C]">
+              <p className="mt-3 text-sm font-medium leading-relaxed text-[#0A2F1C]">
                 Ranked among 5,000 participants for building stateful AI workflows
               </p>
             </div>
