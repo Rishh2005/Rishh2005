@@ -51,6 +51,29 @@ export function Header() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+      }
+    }
+
+    function handleResize() {
+      if (window.innerWidth >= 768) {
+        setMenuOpen(false);
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [menuOpen]);
+
   return (
     <header
       className={`sticky top-0 z-50 border-b transition-colors duration-200 backdrop-blur-md ${
@@ -59,18 +82,23 @@ export function Header() {
           : 'border-[#21262D] bg-[#0D1117]/82'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-6 lg:px-8">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:h-16 sm:gap-8 sm:px-6 lg:px-8">
         <a
           href="#top"
           data-cursor="Top"
-          className="font-display text-lg font-extrabold tracking-tight text-[#E6EDF3] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39D353] rounded"
+          aria-label="Rishabh Jain — Back to top"
+          onClick={() => setMenuOpen(false)}
+          className="group inline-flex items-baseline whitespace-nowrap shrink-0 rounded-lg font-display text-xl font-extrabold tracking-tight text-[#E6EDF3] transition-transform duration-200 hover:-translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39D353]"
         >
-          RJ<span className="text-[#39D353]">.</span>
+          <span>RJ</span>
+          <span className="inline-block text-[#39D353] transition-transform duration-300 group-hover:scale-125">
+            .
+          </span>
         </a>
 
         <nav
           aria-label="Primary"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-[#8B949E]"
+          className="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-medium text-[#8B949E]"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeHref === item.href;
@@ -114,29 +142,43 @@ export function Header() {
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-expanded={menuOpen}
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#21262D] text-[#E6EDF3] transition-colors hover:bg-[#161B22] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39D353]"
+          className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#21262D] text-[#E6EDF3] transition-colors hover:bg-[#161B22] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39D353]"
         >
           {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
       {menuOpen && (
-        <div className="md:hidden border-t border-[#21262D] bg-[#0D1117] px-6 py-4">
-          <nav aria-label="Mobile" className="flex flex-col gap-1">
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMenuOpen(false)}
-                className="flex min-h-[44px] items-center text-sm font-medium text-[#C9D1D9] transition-colors hover:text-[#E6EDF3]"
-              >
-                {item.label}
-              </a>
-            ))}
+        <div className="md:hidden max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-[#21262D] bg-[#0D1117]/98 px-4 py-3 sm:px-6">
+          <nav aria-label="Mobile" className="flex flex-col gap-0.5">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeHref === item.href;
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? 'true' : undefined}
+                  onClick={() => setMenuOpen(false)}
+                  className={`flex min-h-[44px] items-center justify-between rounded-lg px-2 text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'bg-[#161B22] text-[#39D353]'
+                      : 'text-[#C9D1D9] hover:bg-[#161B22]/60 hover:text-[#E6EDF3]'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rounded-[2px] bg-[#39D353]"
+                    />
+                  )}
+                </a>
+              );
+            })}
             <a
               href={`mailto:${PROFILE.email}`}
               onClick={() => setMenuOpen(false)}
-              className="mt-3 inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#26A641] px-4 py-2 text-sm font-semibold text-[#0D1117] whitespace-nowrap"
+              className="mt-3 inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#26A641] px-4 py-2 text-sm font-semibold text-[#0D1117] whitespace-nowrap transition-colors hover:bg-[#39D353]"
             >
               Let’s talk
             </a>

@@ -9,7 +9,7 @@ export function EducationHonorsSection() {
         id="education"
         className="border-b border-[#006D32] bg-[#0E4429] text-[#E6EDF3]"
       >
-        <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8 lg:py-24">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
           <Reveal>
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
               <p className="font-mono text-xs text-[#56D364] lg:col-span-3">
@@ -57,17 +57,17 @@ export function EducationHonorsSection() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl border-b border-[#21262D] px-6 py-16 lg:px-8 lg:py-24">
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+      <section className="mx-auto max-w-6xl border-b border-[#21262D] px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
+        <div className="grid grid-cols-1 items-start gap-8 sm:gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
             <div
               data-cursor="Top 2"
-              className="rounded-2xl border border-[#39D353] bg-[#39D353] p-8 text-[#0D1117] transition-transform duration-300 ease-out hover:-rotate-1 hover:scale-[1.015] sm:p-10"
+              className="card-sheen rounded-2xl border border-[#39D353] bg-[#39D353] p-6 text-[#0D1117] shadow-[0_24px_60px_-28px_rgba(57,211,83,0.55)] transition-transform duration-300 ease-out hover:-rotate-1 hover:scale-[1.02] sm:p-10"
             >
               <p className="font-mono text-xs text-[#0E4429]">
                 GSSoC 2026 · AI Agent Track
               </p>
-              <p className="mt-4 font-display text-[clamp(2.8rem,5vw,4.5rem)] font-extrabold leading-[0.95] tracking-[-0.04em]">
+              <p className="mt-4 font-display text-[clamp(2.3rem,8vw,4.5rem)] font-extrabold leading-[0.95] tracking-[-0.04em]">
                 Top 2 National
               </p>
               <p className="mt-4 text-sm font-medium text-[#0A2F1C]">
@@ -84,8 +84,11 @@ export function EducationHonorsSection() {
                 </p>
                 <div className="divide-y divide-[#21262D] border-t border-b border-[#21262D]">
                   {HONORS.map((honor) => (
-                    <div key={honor.title} className="py-4">
-                      <h3 className="font-display text-base font-bold text-[#E6EDF3]">
+                    <div
+                      key={honor.title}
+                      className="group py-4 transition-transform duration-200 hover:translate-x-1"
+                    >
+                      <h3 className="font-display text-base font-bold text-[#E6EDF3] transition-colors group-hover:text-[#39D353]">
                         {honor.title}
                       </h3>
                       <p className="mt-1 text-sm leading-relaxed text-[#8B949E]">
@@ -104,7 +107,7 @@ export function EducationHonorsSection() {
                   {CERTIFICATIONS.map((cert) => (
                     <li
                       key={cert}
-                      className="flex items-start gap-3 py-3.5 text-sm leading-relaxed text-[#C9D1D9]"
+                      className="flex items-start gap-3 py-3.5 text-sm leading-relaxed text-[#C9D1D9] transition-transform duration-200 hover:translate-x-1 hover:text-[#E6EDF3]"
                     >
                       <BadgeCheck
                         className="mt-0.5 h-4 w-4 shrink-0 text-[#39D353]"

@@ -19,7 +19,7 @@ export function App() {
     useGitHubData(PROFILE.username);
 
   return (
-    <div className="relative min-h-screen bg-[#0D1117] text-[#E6EDF3]">
+    <div className="relative min-h-screen overflow-x-clip bg-[#0D1117] text-[#E6EDF3]">
       <div
         className="film-grain pointer-events-none fixed inset-0 z-[80] opacity-20"
         aria-hidden="true"
@@ -46,9 +46,9 @@ export function App() {
       </main>
 
       <footer className="border-t border-[#21262D] bg-[#090D12]">
-        <div className="mx-auto max-w-6xl px-6 pt-16 pb-10 lg:px-8 lg:pt-20">
+        <div className="mx-auto max-w-6xl px-4 pt-12 pb-8 sm:px-6 sm:pt-16 sm:pb-10 lg:px-8 lg:pt-20">
           <Reveal>
-            <div className="flex flex-col items-start justify-between gap-8 pb-16 lg:flex-row lg:items-end">
+            <div className="flex flex-col items-start justify-between gap-6 pb-12 sm:gap-8 sm:pb-16 lg:flex-row lg:items-end">
               <div>
                 <p className="font-mono text-xs text-[#39D353]">
                   Have a problem worth solving?
@@ -56,22 +56,22 @@ export function App() {
                 <a
                   href={`mailto:${PROFILE.email}`}
                   data-cursor="Email"
-                  className="mt-3 block font-display text-[clamp(2.8rem,7vw,6.2rem)] font-extrabold leading-[0.95] tracking-[-0.06em] text-[#E6EDF3] transition-colors hover:text-[#39D353]"
+                  className="mt-3 block font-display text-[clamp(2.4rem,9vw,6.2rem)] font-extrabold leading-[0.95] tracking-[-0.06em] text-[#E6EDF3] transition-colors hover:text-[#39D353]"
                 >
                   Let’s build.
                 </a>
               </div>
 
-              <div className="flex flex-wrap items-center gap-5 text-sm text-[#8B949E]">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#8B949E]">
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="transition-colors hover:text-[#E6EDF3]"
+                  className="break-all transition-colors hover:text-[#E6EDF3]"
                 >
                   {PROFILE.email}
                 </a>
                 <a
                   href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
-                  className="transition-colors hover:text-[#E6EDF3] tabular-nums"
+                  className="whitespace-nowrap transition-colors hover:text-[#E6EDF3] tabular-nums"
                 >
                   {PROFILE.phone}
                 </a>

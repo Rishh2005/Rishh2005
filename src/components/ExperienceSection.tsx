@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { animate, stagger } from 'animejs';
 import { EXPERIENCE_ITEMS, type ExperienceItem } from '../data/profileData';
 import { Reveal } from './Reveal';
 
@@ -49,15 +50,38 @@ function CompanyLogo({ item }: { item: ExperienceItem }) {
 
 export function ExperienceSection() {
   const [filter, setFilter] = useState<RoleFilter>('all');
+  const listRef = useRef<HTMLDivElement>(null);
+  const didMountRef = useRef(false);
 
   const visibleItems = EXPERIENCE_ITEMS.filter((item) =>
     matchesFilter(item, filter)
   );
 
+  useEffect(() => {
+    if (!didMountRef.current) {
+      didMountRef.current = true;
+      return;
+    }
+    if (!listRef.current) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const cards = listRef.current.querySelectorAll('.exp-row');
+    const anim = animate(cards, {
+      opacity: [0, 1],
+      translateY: [14, 0],
+      delay: stagger(55),
+      duration: 420,
+      ease: 'outExpo',
+    });
+    return () => {
+      anim.revert();
+    };
+  }, [filter]);
+
   return (
     <section
       id="experience"
-      className="mx-auto max-w-6xl border-b border-[#21262D] px-6 py-16 lg:px-8 lg:py-24"
+      className="mx-auto max-w-6xl border-b border-[#21262D] px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24"
     >
       <Reveal>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -79,7 +103,7 @@ export function ExperienceSection() {
             <div
               role="tablist"
               aria-label="Filter experience roles"
-              className="flex flex-wrap items-center gap-1 self-start rounded-xl border border-[#21262D] bg-[#161B22] p-1 lg:self-end shrink-0"
+              className="flex max-w-full flex-wrap items-center gap-1 self-start rounded-xl border border-[#21262D] bg-[#161B22] p-1 lg:self-end shrink-0"
             >
               {FILTER_OPTIONS.map((option) => {
                 const isSelected = filter === option.id;
@@ -90,7 +114,7 @@ export function ExperienceSection() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setFilter(option.id)}
-                    className={`min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39D353] ${
+                    className={`min-h-[40px] rounded-lg px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39D353] sm:min-h-[36px] ${
                       isSelected
                         ? 'bg-[#26A641] text-[#0D1117]'
                         : 'text-[#8B949E] hover:text-[#E6EDF3]'
@@ -105,15 +129,18 @@ export function ExperienceSection() {
         </div>
       </Reveal>
 
-      <div className="mt-14 divide-y divide-[#21262D] border-t border-b border-[#21262D]">
+      <div
+        ref={listRef}
+        className="mt-10 divide-y divide-[#21262D] border-t border-b border-[#21262D] sm:mt-14"
+      >
         {visibleItems.map((item, index) => (
           <Reveal key={`${item.company}-${item.date}`} delayMs={index * 55}>
-            <article className="group relative grid grid-cols-1 gap-5 py-8 transition-colors hover:bg-[#161B22]/55 sm:px-4 sm:-mx-4 sm:rounded-xl lg:grid-cols-12 lg:gap-8">
+            <article className="exp-row group relative grid grid-cols-1 gap-4 py-6 transition-all duration-300 hover:bg-[#161B22]/60 sm:-mx-4 sm:gap-5 sm:rounded-xl sm:px-4 sm:py-8 lg:grid-cols-12 lg:gap-8">
               <div className="relative flex items-start gap-4 lg:col-span-4">
                 {index < visibleItems.length - 1 && (
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-14 -bottom-8 left-6 hidden w-px bg-[#21262D] lg:block"
+                    className="pointer-events-none absolute top-14 -bottom-8 left-6 hidden w-px bg-[#21262D] transition-colors duration-300 group-hover:bg-[#26A641]/60 lg:block"
                   />
                 )}
                 <CompanyLogo item={item} />

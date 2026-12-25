@@ -69,7 +69,7 @@ function ResilientStatImage({ card }: { card: StatCardAsset }) {
       rel="noopener noreferrer"
       data-cursor="Open"
       onMouseMove={handleSpotlightMove}
-      className="spotlight-card group block overflow-hidden rounded-xl border border-[#21262D] bg-[#161B22] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#26A641]"
+      className="spotlight-card card-sheen group block overflow-hidden rounded-xl border border-[#21262D] bg-[#161B22] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#26A641] hover:shadow-[0_18px_42px_-24px_rgba(38,166,65,0.45)]"
     >
       <div className="mb-3 flex items-baseline justify-between gap-4">
         <div className="min-w-0">
@@ -159,7 +159,7 @@ export function ProjectsAndActivity({
     <>
       <section
         id="activity"
-        className="mx-auto max-w-6xl border-b border-[#21262D] px-6 py-16 lg:px-8 lg:py-24"
+        className="mx-auto max-w-6xl border-b border-[#21262D] px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24"
       >
         <Reveal>
           <div className="max-w-2xl space-y-3">
@@ -192,7 +192,7 @@ export function ProjectsAndActivity({
 
         {languageShares.length > 0 && (
           <Reveal delayMs={120}>
-            <div className="mt-8 rounded-xl border border-[#21262D] bg-[#161B22] p-6 sm:p-8">
+            <div className="mt-8 rounded-xl border border-[#21262D] bg-[#161B22] p-5 sm:p-8">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-display text-lg font-semibold text-[#E6EDF3]">
                   Repository Language Breakdown
@@ -257,7 +257,7 @@ export function ProjectsAndActivity({
 
       <section
         id="repo-feed"
-        className="mx-auto max-w-6xl px-6 py-16 lg:px-8 lg:py-24"
+        className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24"
       >
         <Reveal>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -283,8 +283,8 @@ export function ProjectsAndActivity({
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <label className="relative flex min-w-[200px] items-center">
+            <div className="flex w-full flex-wrap items-center gap-3 lg:w-auto">
+              <label className="relative flex w-full items-center sm:w-auto sm:min-w-[220px]">
                 <Search
                   className="pointer-events-none absolute left-3 h-4 w-4 text-[#6E7681]"
                   aria-hidden="true"
@@ -361,7 +361,7 @@ export function ProjectsAndActivity({
                 </p>
                 <p className="text-sm text-[#8B949E]">{error}</p>
               </div>
-              <div className="flex items-center gap-3 shrink-0">
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <button
                   type="button"
                   onClick={onRetry}

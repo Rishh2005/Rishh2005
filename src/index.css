@@ -12,12 +12,18 @@
     color: #e6edf3;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    scroll-padding-top: 84px;
+    scroll-padding-top: 72px;
+  }
+
+  @media (min-width: 640px) {
+    html {
+      scroll-padding-top: 84px;
+    }
   }
 
   body {
     min-height: 100vh;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   @media (pointer: fine) {
@@ -154,17 +160,122 @@
   animation-delay: 0.28s;
 }
 
+.resume-hero-grid {
+  background-image:
+    radial-gradient(ellipse 68% 52% at 72% 16%, rgba(38, 166, 65, 0.14), transparent 64%),
+    radial-gradient(ellipse 50% 44% at 14% 28%, rgba(14, 68, 41, 0.24), transparent 62%),
+    radial-gradient(rgba(139, 148, 158, 0.14) 1px, transparent 1px);
+  background-size: auto, auto, 26px 26px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.55) 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.55) 72%, transparent 100%);
+}
+
+@keyframes sheenSweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.card-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 42%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.16),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-18deg);
+}
+
+.card-sheen:hover::after {
+  animation: sheenSweep 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  left: 0;
+  height: 1px;
+  background-color: #39d353;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.link-underline:hover::after {
+  transform: scaleX(1);
+}
+
+@keyframes panelBreath {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px rgba(48, 54, 61, 0.65), 0 18px 48px -28px rgba(38, 166, 65, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 1px rgba(57, 211, 83, 0.42), 0 22px 58px -24px rgba(57, 211, 83, 0.48);
+  }
+}
+
+.matrix-panel-glow {
+  animation: panelBreath 6s ease-in-out infinite;
+}
+
+.matrix-panel-glow:hover {
+  box-shadow: 0 0 0 1px rgba(57, 211, 83, 0.65), 0 26px 64px -24px rgba(57, 211, 83, 0.45);
+}
+
+@keyframes outlinePulse {
+  0%,
+  100% {
+    -webkit-text-stroke-color: #39d353;
+    filter: drop-shadow(0 0 0 rgba(57, 211, 83, 0));
+  }
+  50% {
+    -webkit-text-stroke-color: #56d364;
+    filter: drop-shadow(0 0 14px rgba(57, 211, 83, 0.24));
+  }
+}
+
+.outline-word-animated {
+  animation: outlinePulse 4.8s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
   .reveal-item,
-  .hero-rise {
+  .hero-rise,
+  .matrix-panel-glow,
+  .outline-word-animated {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;
     transition: none !important;
+    filter: none !important;
+  }
+
+  .card-sheen:hover::after {
+    animation: none !important;
   }
 
   .marquee-track {

@@ -131,7 +131,7 @@ function LiveScreenCard({
   const isPoster = project.previewMode === 'poster';
 
   return (
-    <article className="group flex w-[300px] shrink-0 flex-col overflow-hidden rounded-xl border border-[#30363D] bg-[#161B22] transition-colors duration-200 hover:border-[#39D353] md:w-[390px]">
+    <article className="group flex w-[278px] shrink-0 flex-col overflow-hidden rounded-xl border border-[#30363D] bg-[#161B22] transition-colors duration-200 hover:border-[#39D353] sm:w-[330px] md:w-[390px]">
       <SprocketStrip />
 
       <div className="flex items-center justify-between gap-2 border-t border-b border-[#21262D] bg-[#0D1117] px-3 py-2">
@@ -148,7 +148,7 @@ function LiveScreenCard({
         onClick={onSelect}
         data-cursor="Preview"
         aria-label={`Open preview of ${project.title}`}
-        className="relative h-[168px] w-full overflow-hidden bg-[#0D1117] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#39D353] md:h-[219px]"
+        className="relative h-[156px] w-full overflow-hidden bg-[#0D1117] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#39D353] sm:h-[186px] md:h-[219px]"
       >
         {isPoster ? (
           <PosterScreen project={project} compact />
@@ -173,7 +173,7 @@ function LiveScreenCard({
               referrerPolicy="no-referrer"
               onLoad={() => setLoaded(true)}
               tabIndex={-1}
-              className={`pointer-events-none absolute top-0 left-0 h-[720px] w-[1280px] origin-top-left scale-[0.2344] border-0 bg-[#0D1117] transition-opacity duration-300 md:scale-[0.3047] ${
+              className={`pointer-events-none absolute top-0 left-0 h-[720px] w-[1280px] origin-top-left scale-[0.2172] border-0 bg-[#0D1117] transition-opacity duration-300 sm:scale-[0.2578] md:scale-[0.3047] ${
                 loaded ? 'opacity-100' : 'opacity-0'
               }`}
             />
@@ -384,9 +384,9 @@ export function LiveProjectsReel({ repos = [] }: LiveProjectsReelProps) {
   return (
     <section
       id="live-reel"
-      className="border-b border-[#21262D] bg-[#0B0F14] py-16 lg:py-24"
+      className="border-b border-[#21262D] bg-[#0B0F14] py-12 sm:py-16 lg:py-24"
     >
-      <div className="mx-auto max-w-6xl px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl space-y-3">
@@ -426,7 +426,7 @@ export function LiveProjectsReel({ repos = [] }: LiveProjectsReelProps) {
           </div>
         </Reveal>
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#21262D] bg-[#161B22] px-4 py-3">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#21262D] bg-[#161B22] px-3 py-3 sm:px-4">
           <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
@@ -435,7 +435,7 @@ export function LiveProjectsReel({ repos = [] }: LiveProjectsReelProps) {
                 setIsPlaying(true);
               }}
               aria-pressed={isPlaying && direction === -1}
-              className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39D353] ${
+              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39D353] sm:min-h-[38px] sm:px-3 ${
                 isPlaying && direction === -1
                   ? 'border-[#26A641] bg-[#0E4429] text-[#39D353]'
                   : 'border-[#21262D] bg-[#0D1117] text-[#C9D1D9] hover:border-[#30363D] hover:text-[#E6EDF3]'
@@ -449,7 +449,7 @@ export function LiveProjectsReel({ repos = [] }: LiveProjectsReelProps) {
               type="button"
               onClick={() => setIsPlaying((prev) => !prev)}
               aria-pressed={isPlaying}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#26A641] bg-[#26A641] px-4 py-1.5 text-xs font-semibold text-[#0D1117] whitespace-nowrap shrink-0 transition-colors hover:border-[#39D353] hover:bg-[#39D353] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39D353]"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#26A641] bg-[#26A641] px-3.5 py-1.5 text-xs font-semibold text-[#0D1117] whitespace-nowrap shrink-0 transition-colors hover:border-[#39D353] hover:bg-[#39D353] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39D353] sm:min-h-[38px] sm:px-4"
             >
               {isPlaying ? (
                 <>
@@ -471,7 +471,7 @@ export function LiveProjectsReel({ repos = [] }: LiveProjectsReelProps) {
                 setIsPlaying(true);
               }}
               aria-pressed={isPlaying && direction === 1}
-              className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39D353] ${
+              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39D353] sm:min-h-[38px] sm:px-3 ${
                 isPlaying && direction === 1
                   ? 'border-[#26A641] bg-[#0E4429] text-[#39D353]'
                   : 'border-[#21262D] bg-[#0D1117] text-[#C9D1D9] hover:border-[#30363D] hover:text-[#E6EDF3]'
@@ -482,7 +482,7 @@ export function LiveProjectsReel({ repos = [] }: LiveProjectsReelProps) {
             </button>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
             <div
               role="group"
               aria-label="Tape playback speed"
@@ -494,7 +494,7 @@ export function LiveProjectsReel({ repos = [] }: LiveProjectsReelProps) {
                   type="button"
                   onClick={() => setSpeed(opt.value)}
                   aria-pressed={speed === opt.value}
-                  className={`min-h-[30px] rounded-md px-2.5 py-1 font-mono text-xs whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39D353] ${
+                  className={`min-h-[34px] rounded-md px-2.5 py-1 font-mono text-xs whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39D353] sm:min-h-[30px] ${
                     speed === opt.value
                       ? 'bg-[#21262D] text-[#39D353]'
                       : 'text-[#8B949E] hover:text-[#E6EDF3]'
@@ -518,17 +518,17 @@ export function LiveProjectsReel({ repos = [] }: LiveProjectsReelProps) {
         onMouseLeave={() => setIsHoverPaused(false)}
       >
         <div
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#0B0F14] to-transparent sm:w-20"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 bg-gradient-to-r from-[#0B0F14] to-transparent sm:w-20"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#0B0F14] to-transparent sm:w-20"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 bg-gradient-to-l from-[#0B0F14] to-transparent sm:w-20"
           aria-hidden="true"
         />
 
         <div
           ref={trackRef}
-          className="flex w-max gap-5 px-5 will-change-transform md:gap-6 md:px-6"
+          className="flex w-max gap-4 px-4 will-change-transform sm:gap-5 sm:px-5 md:gap-6 md:px-6"
         >
           {duplicatedProjects.map((project, index) => (
             <LiveScreenCard
@@ -541,14 +541,14 @@ export function LiveProjectsReel({ repos = [] }: LiveProjectsReelProps) {
         </div>
       </div>
 
-      <div className="mx-auto mt-6 flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 lg:px-8">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#8B949E]">
+      <div className="mx-auto mt-6 flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#8B949E]">
           {LIVE_PROJECTS.map((project, index) => (
             <button
               key={project.id}
               type="button"
               onClick={() => setActiveModalIndex(index)}
-              className="inline-flex items-center gap-1.5 font-mono whitespace-nowrap transition-colors hover:text-[#39D353] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39D353] rounded"
+              className="inline-flex min-h-[32px] items-center gap-1.5 font-mono whitespace-nowrap transition-colors hover:text-[#39D353] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39D353] rounded"
             >
               <span className="text-[#6E7681]">{project.track}</span>
               <span>{project.title}</span>
@@ -563,18 +563,18 @@ export function LiveProjectsReel({ repos = [] }: LiveProjectsReelProps) {
           aria-modal="true"
           aria-label={`${activeProject.title} live interactive preview`}
           onClick={() => setActiveModalIndex(null)}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#090D12]/85 p-4 backdrop-blur-sm sm:p-6"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#090D12]/85 p-2.5 backdrop-blur-sm sm:p-6"
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className="flex h-[86vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-[#30363D] bg-[#0D1117]"
+            className="flex h-[90dvh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-[#30363D] bg-[#0D1117] sm:h-[86vh]"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#21262D] bg-[#161B22] px-4 py-3 sm:px-5">
-              <div className="min-w-0">
-                <p className="font-mono text-xs text-[#39D353] tabular-nums">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#21262D] bg-[#161B22] px-3.5 py-3 sm:px-5">
+              <div className="min-w-0 flex-1">
+                <p className="font-mono text-[11px] text-[#39D353] truncate tabular-nums sm:text-xs">
                   {activeProject.track} · {activeProject.category} · {activeProject.domain}
                 </p>
-                <h3 className="font-display text-lg font-bold text-[#E6EDF3] truncate">
+                <h3 className="font-display text-base font-bold text-[#E6EDF3] truncate sm:text-lg">
                   {activeProject.title}
                 </h3>
               </div>

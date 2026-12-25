@@ -40,7 +40,7 @@ export function ScrollProgress() {
     >
       <div
         ref={barRef}
-        className="h-full w-full origin-left bg-[#39D353] will-change-transform"
+        className="h-full w-full origin-left bg-gradient-to-r from-[#0E4429] via-[#26A641] to-[#39D353] shadow-[0_0_12px_rgba(57,211,83,0.65)] will-change-transform"
         style={{ transform: 'scaleX(0)' }}
       />
     </div>
