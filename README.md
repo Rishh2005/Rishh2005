@@ -17,7 +17,7 @@ Passionate AI developer and technology enthusiast with a strong foundation in ma
 - Reach me at: [omgrishhgmail.com](mailto:omgrishh@gmail.com)
 - Fun fact: Night owl who believes the best code is written after midnight!
 - Motto: "Turning Coffee into Code and Data into Intelligence"
-- 
+
 <br />
 Tech Stack
 <table>
