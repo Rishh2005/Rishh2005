@@ -66,6 +66,7 @@ export function ExperienceSection() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const cards = listRef.current.querySelectorAll('.exp-row');
+    if (cards.length === 0) return;
     const anim = animate(cards, {
       opacity: [0, 1],
       translateY: [14, 0],

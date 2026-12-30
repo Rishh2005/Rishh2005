@@ -84,10 +84,10 @@ export const PROFILE = {
 };
 
 export const LEETCODE_SNAPSHOT = {
-  total: 77,
-  easy: 50,
-  medium: 19,
-  hard: 8,
+  total: 86,
+  easy: 54,
+  medium: 22,
+  hard: 10,
   cardUrl:
     'https://leetcard.jacoblin.cool/Rishabh1913?theme=dark&font=DM%20Mono&ext=heatmap',
 };
@@ -304,6 +304,18 @@ export const LIVE_PROJECTS: LiveProject[] = [
     repoName: 'Flower-For-You',
     language: 'TypeScript',
     accentHex: '#26A641',
+  },
+  {
+    id: 'gracias-living',
+    track: 'A10',
+    title: 'Gracias Living',
+    category: 'Management OS',
+    domain: 'gracias-living-management-system.vercel.app',
+    liveUrl: 'https://gracias-living-management-system.vercel.app',
+    repoUrl: 'https://github.com/Rishh2005/Gracias-Living-Management-System-',
+    repoName: 'Gracias-Living-Management-System-',
+    language: 'TypeScript',
+    accentHex: '#39D353',
   },
 ];
 

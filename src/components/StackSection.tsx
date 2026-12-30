@@ -22,6 +22,7 @@ export function StackSection() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const cards = gridRef.current.querySelectorAll('.stack-card');
+    if (cards.length === 0) return;
     const anim = animate(cards, {
       opacity: [0, 1],
       translateY: [12, 0],

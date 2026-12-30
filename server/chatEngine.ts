@@ -16,6 +16,7 @@ import {
 import {
   createTicketTool,
   getTicketForSession,
+  listTicketsForSession,
   lookupOrderTool,
   queueRefundApprovalTool,
 } from './tools.ts';
@@ -62,7 +63,7 @@ const COMPETITOR_PATTERNS =
 
 function buildGroundedFallback(
   query: string,
-  docs: { title: string; content: string; url?: string }[]
+  docs: { id: string; title: string; content: string; url?: string }[]
 ): string {
   if (docs.length === 0) {
     return "I don't have verified information for that in Rishabh Jain's portfolio docs yet. Feel free to ask about his internships, live projects, tech stack, education, honors, or open a support ticket — or reach him at omgrishh@gmail.com.";
@@ -70,15 +71,22 @@ function buildGroundedFallback(
 
   const lower = query.toLowerCase();
   if (/\b(hi|hello|hey|greetings|namaste)\b/.test(lower) && query.trim().split(/\s+/).length <= 4) {
-    return "Hey! I'm Rishabh Jain's portfolio assistant. Ask me about his 6 internships, GSSoC '26 Top 2 National rank, 9 live projects, tech stack, education — or check an order / open an inquiry ticket.";
+    return "Hey! I'm Rishabh Jain's portfolio assistant. Ask me about his 6 internships, GSSoC '26 Top 2 National rank, 10 live projects, tech stack, education — or check an order / open an inquiry ticket.";
   }
 
-  const summary = docs
+  const expDocs = docs.filter((doc) => doc.id.startsWith('exp-'));
+  const asksForInternships = /\b(internship|internships|experience|work history|roles|companies)\b/i.test(query);
+  if (asksForInternships && expDocs.length >= 3) {
+    return [
+      `Here are Rishabh Jain's ${expDocs.length} internships & open-source roles:`,
+      ...expDocs.map((doc) => `• ${doc.content}`),
+    ].join('\n');
+  }
+
+  return docs
     .slice(0, 2)
     .map((doc) => `${doc.title}: ${doc.content}`)
     .join('\n\n');
-
-  return summary;
 }
 
 async function callGroqChat(
@@ -110,6 +118,8 @@ async function callGroqChat(
     clearTimeout(timeout);
 
     if (!response.ok) {
+      // Log status code and model only — never API keys, prompts, or response payloads.
+      console.warn(`[groq] model=${model} status=${response.status}`);
       return { ok: false, status: response.status };
     }
 
@@ -124,16 +134,30 @@ async function callGroqChat(
   }
 }
 
+function deriveTicketSubject(message: string): string {
+  const lower = message.toLowerCase();
+  if (/\b(hire|job|role|intern|freelance|project|collaborat|book)\b/.test(lower)) {
+    return 'Hire / Collaboration Inquiry';
+  }
+  if (/\b(refund|cancel|order|billing|payment)\b/.test(lower)) {
+    return 'Order & Refund Support';
+  }
+  return 'Portfolio Inquiry / Support Ticket';
+}
+
 function detectToolIntent(message: string):
   | { type: 'refund'; orderId: string; reason: string }
   | { type: 'lookup_order'; orderId: string }
   | { type: 'lookup_ticket'; ticketId: string }
+  | { type: 'list_tickets' }
   | { type: 'create_ticket'; subject: string; summary: string }
   | null {
   const orderMatch = message.match(/\b(ORD-\d{3,6})\b/i);
   const ticketMatch = message.match(/\b(RJ-\d{4})\b/i);
+  const isPolicyQuestion =
+    /\b(policy|rules?|how do|how does|eligible|eligibility|terms?)\b/i.test(message) && !orderMatch;
 
-  if (/\b(refund|cancel order|money back|chargeback)\b/i.test(message)) {
+  if (/\b(refund|cancel order|money back|chargeback)\b/i.test(message) && !isPolicyQuestion) {
     return {
       type: 'refund',
       orderId: orderMatch ? orderMatch[1].toUpperCase() : '',
@@ -141,9 +165,6 @@ function detectToolIntent(message: string):
     };
   }
 
-  if (orderMatch && /\b(status|order|track|where|check|lookup|look up|find|details)\b/i.test(message)) {
-    return { type: 'lookup_order', orderId: orderMatch[1].toUpperCase() };
-  }
   if (orderMatch) {
     return { type: 'lookup_order', orderId: orderMatch[1].toUpperCase() };
   }
@@ -155,9 +176,13 @@ function detectToolIntent(message: string):
   if (/\b(create ticket|open ticket|raise ticket|submit ticket|support ticket|book a project|hire ticket|contact request)\b/i.test(message)) {
     return {
       type: 'create_ticket',
-      subject: 'Portfolio Inquiry / Support Ticket',
+      subject: deriveTicketSubject(message),
       summary: message.trim(),
     };
+  }
+
+  if (/\b(my tickets?|check ticket|ticket status|list tickets?|view tickets?|track ticket)\b/i.test(message)) {
+    return { type: 'list_tickets' };
   }
 
   return null;
@@ -171,9 +196,12 @@ export async function processChatMessage(params: {
   const startMs = Date.now();
   const rawMessage = params.message.trim();
 
-  // Layer 5a: Prompt-injection & key exfiltration guardrail
+  // Layer 5a: Prompt-injection & key exfiltration guardrail (current message + history)
   const injection = detectPromptInjection(rawMessage);
-  if (injection.blocked) {
+  const historyInjection = !injection.blocked
+    ? params.history.find((turn) => detectPromptInjection(turn.content).blocked)
+    : undefined;
+  if (injection.blocked || historyInjection) {
     const latencyMs = Date.now() - startMs;
     const trace = recordTrace({
       tier: 'easy',
@@ -370,6 +398,42 @@ export async function processChatMessage(params: {
       };
     }
 
+    if (toolIntent.type === 'list_tickets') {
+      const sessionTickets = listTicketsForSession(params.session);
+      const latencyMs = Date.now() - startMs;
+      const trace = recordTrace({
+        tier: route.tier,
+        model: 'tool:list_tickets',
+        ragDocIds: ['services-orders'],
+        cacheHit: false,
+        guardrailBlocked: false,
+        redactedCount,
+        toolUsed: 'list_tickets',
+        latencyMs,
+        status: 'ok',
+      });
+      return {
+        reply:
+          sessionTickets.length > 0
+            ? [
+                'Tickets in this session:',
+                ...sessionTickets.map((t) => `• ${t.ticketId} — ${t.subject} (${t.status}, ${t.createdAt})`),
+              ].join('\n')
+            : 'No tickets have been created in this session yet. Say "create ticket" to open one, or include a ticket ID like RJ-1234.',
+        traceId: trace.traceId,
+        sources: [{ id: 'services-orders', title: 'Commission Orders, Support & Refund Policy' }],
+        model: 'tool:list_tickets',
+        tier: route.tier,
+        cacheHit: false,
+        latencyMs,
+        guardrailNote,
+        toolResult: {
+          tool: 'list_tickets',
+          status: 'ok',
+        },
+      };
+    }
+
     if (toolIntent.type === 'create_ticket') {
       const created = createTicketTool(
         toolIntent.subject,
@@ -389,7 +453,7 @@ export async function processChatMessage(params: {
         status: 'ok',
       });
       return {
-        reply: `Ticket ${created.ticket.ticketId} has been created with status "${created.ticket.status}". Keep this ID handy to check its status in this session, or reach Rishabh directly at omgrishh@gmail.com.`,
+        reply: `Ticket ${created.ticket.ticketId} ("${created.ticket.subject}") has been created with status "${created.ticket.status}". Keep this ID handy to check its status in this session, or reach Rishabh directly at omgrishh@gmail.com.`,
         traceId: trace.traceId,
         sources: [{ id: 'services-orders', title: 'Commission Orders, Support & Refund Policy' }],
         model: 'tool:create_ticket',
@@ -484,7 +548,7 @@ export async function processChatMessage(params: {
   if (primary.ok && primary.text) {
     finalReply = primary.text;
     usedModel = route.model;
-  } else if (primary.status !== 0) {
+  } else if (primary.status !== 0 && primary.status !== 401) {
     const secondary = await callGroqChat(route.fallbackModel, messages);
     if (secondary.ok && secondary.text) {
       finalReply = secondary.text;

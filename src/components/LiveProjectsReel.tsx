@@ -284,13 +284,15 @@ export function LiveProjectsReel({ repos = [] }: LiveProjectsReelProps) {
 
     if (eqContainer) {
       const bars = eqContainer.querySelectorAll('.eq-bar');
-      eqAnimRef.current = animate(bars, {
-        scaleY: [0.25, 1, 0.4, 0.85, 0.25],
-        duration: 1100,
-        delay: stagger(95, { from: 'center' }),
-        ease: 'inOutSine',
-        loop: true,
-      });
+      if (bars.length > 0) {
+        eqAnimRef.current = animate(bars, {
+          scaleY: [0.25, 1, 0.4, 0.85, 0.25],
+          duration: 1100,
+          delay: stagger(95, { from: 'center' }),
+          ease: 'inOutSine',
+          loop: true,
+        });
+      }
     }
 
     return () => {

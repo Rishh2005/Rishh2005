@@ -4,10 +4,10 @@ import {
   ArrowUpRight,
   Check,
   Lock,
+  LogOut,
   MessageSquare,
   RotateCcw,
   Send,
-  ShieldCheck,
   X,
 } from 'lucide-react';
 
@@ -57,24 +57,55 @@ function isSafeUrl(url: string): boolean {
   }
 }
 
+function renderInlineFormatting(segment: string, keyPrefix: string) {
+  // Safely render **bold** and `code` tokens using pure React nodes (zero raw HTML).
+  const tokens = segment.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  return tokens.map((tok, idx) => {
+    if (tok.startsWith('**') && tok.endsWith('**') && tok.length > 4) {
+      return (
+        <strong key={`${keyPrefix}-b-${idx}`} className="font-semibold text-inherit">
+          {tok.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (tok.startsWith('`') && tok.endsWith('`') && tok.length > 2) {
+      return (
+        <code
+          key={`${keyPrefix}-c-${idx}`}
+          className="rounded bg-[#0D1117]/70 px-1 py-0.5 font-mono text-[12px] text-[#56D364]"
+        >
+          {tok.slice(1, -1)}
+        </code>
+      );
+    }
+    return <span key={`${keyPrefix}-t-${idx}`}>{tok}</span>;
+  });
+}
+
 function SafeMessageText({ text }: { text: string }) {
   // Split safely around https:// URLs or omgrishh@gmail.com without raw HTML injection
-  const parts = text.split(/(https?:\/\/[^\s),]+|omgrishh@gmail\.com)/g);
+  const parts = text.split(/(https?:\/\/[^\s)]+|omgrishh@gmail\.com)/g);
   return (
     <span className="whitespace-pre-wrap break-words">
       {parts.map((part, index) => {
-        if (/^https?:\/\//.test(part) && isSafeUrl(part)) {
-          return (
-            <a
-              key={index}
-              href={part}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline decoration-[#39D353]/60 underline-offset-2 text-[#56D364] hover:text-[#39D353]"
-            >
-              {part.replace(/^https?:\/\//, '')}
-            </a>
-          );
+        if (/^https?:\/\//.test(part)) {
+          const cleanUrl = part.replace(/[.,;!?]+$/, '');
+          const trailing = part.slice(cleanUrl.length);
+          if (isSafeUrl(cleanUrl)) {
+            return (
+              <span key={index}>
+                <a
+                  href={cleanUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-[#39D353]/60 underline-offset-2 text-[#56D364] hover:text-[#39D353]"
+                >
+                  {cleanUrl.replace(/^https?:\/\//, '')}
+                </a>
+                {trailing}
+              </span>
+            );
+          }
         }
         if (part === 'omgrishh@gmail.com') {
           return (
@@ -87,7 +118,7 @@ function SafeMessageText({ text }: { text: string }) {
             </a>
           );
         }
-        return <span key={index}>{part}</span>;
+        return <span key={index}>{renderInlineFormatting(part, String(index))}</span>;
       })}
     </span>
   );
@@ -99,7 +130,11 @@ export function PortfolioChatbot() {
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
   const [sessionToken, setSessionToken] = useState<string | null>(null);
+  const [tokenExpiresAt, setTokenExpiresAt] = useState<number>(0);
   const [role, setRole] = useState<'visitor' | 'support_admin'>('visitor');
+  const [adminUnlockAvailable, setAdminUnlockAvailable] = useState<boolean>(true);
+  const [turnstileSiteKey, setTurnstileSiteKey] = useState<string | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [showUnlock, setShowUnlock] = useState(false);
   const [passcode, setPasscode] = useState('');
   const [unlockError, setUnlockError] = useState('');
@@ -109,6 +144,7 @@ export function PortfolioChatbot() {
   const panelRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const turnstileRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -150,22 +186,188 @@ export function PortfolioChatbot() {
     };
   }, [open]);
 
-  async function ensureSession(): Promise<string | null> {
-    if (sessionToken) return sessionToken;
+  useEffect(() => {
+    if (!open) {
+      setUnlockError('');
+      return;
+    }
+    let active = true;
+    fetch('/api/chat/session/status', {
+      credentials: 'same-origin',
+      headers: { 'X-Requested-With': 'portfolio-assistant' },
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { role?: 'visitor' | 'support_admin'; verifiedCookie?: boolean } | null) => {
+        if (!active || !data) return;
+        setRole(data.verifiedCookie && data.role === 'support_admin' ? 'support_admin' : 'visitor');
+      })
+      .catch(() => {
+        // Ignore transient status probe failures
+      });
+
+    fetch('/api/chat/tools', { credentials: 'same-origin' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then(
+        (
+          data: {
+            adminUnlockAvailable?: boolean;
+            turnstileRequired?: boolean;
+            turnstileSiteKey?: string | null;
+          } | null
+        ) => {
+          if (!active || !data) return;
+          if (typeof data.adminUnlockAvailable === 'boolean') {
+            setAdminUnlockAvailable(data.adminUnlockAvailable);
+          }
+          setTurnstileSiteKey(data.turnstileRequired && data.turnstileSiteKey ? data.turnstileSiteKey : null);
+        }
+      )
+      .catch(() => {
+        // Ignore transient config probe failures
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open || !turnstileSiteKey || sessionToken || !turnstileRef.current) return;
+    const container = turnstileRef.current;
+    let widgetId: string | null = null;
+    let cancelled = false;
+
+    const renderWidget = () => {
+      const api = (
+        window as unknown as {
+          turnstile?: {
+            render: (el: HTMLElement, opts: Record<string, unknown>) => string;
+            remove: (id: string) => void;
+          };
+        }
+      ).turnstile;
+      if (!api || cancelled || !container) return;
+      try {
+        container.replaceChildren();
+        widgetId = api.render(container, {
+          sitekey: turnstileSiteKey,
+          theme: 'dark',
+          callback: (token: string) => setTurnstileToken(token),
+          'expired-callback': () => setTurnstileToken(null),
+          'error-callback': () => setTurnstileToken(null),
+        });
+      } catch {
+        setTurnstileToken(null);
+      }
+    };
+
+    const handleScriptError = () => {
+      if (!cancelled) {
+        setTurnstileToken(null);
+      }
+    };
+
+    const existing = document.querySelector<HTMLScriptElement>(
+      'script[src^="https://challenges.cloudflare.com/turnstile/"]'
+    );
+    const scriptEl =
+      existing ??
+      (() => {
+        const script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.async = true;
+        script.defer = true;
+        script.crossOrigin = 'anonymous';
+        script.addEventListener('error', handleScriptError, { once: true });
+        document.head.appendChild(script);
+        return script;
+      })();
+
+    if ((window as unknown as { turnstile?: unknown }).turnstile) {
+      renderWidget();
+    } else {
+      scriptEl.addEventListener('load', renderWidget, { once: true });
+      scriptEl.addEventListener('error', handleScriptError, { once: true });
+    }
+
+    return () => {
+      cancelled = true;
+      scriptEl.removeEventListener('load', renderWidget);
+      scriptEl.removeEventListener('error', handleScriptError);
+      const api = (window as unknown as { turnstile?: { remove: (id: string) => void } }).turnstile;
+      if (api && widgetId) {
+        try {
+          api.remove(widgetId);
+        } catch {
+          // Ignore unmount cleanup errors
+        }
+      }
+    };
+  }, [open, turnstileSiteKey, sessionToken]);
+
+  async function ensureSession(
+    forceRefresh = false
+  ): Promise<{ token: string | null; error?: string }> {
+    if (!forceRefresh && sessionToken && tokenExpiresAt > Date.now() + 30_000) {
+      return { token: sessionToken };
+    }
     try {
+      const payload: Record<string, string> = {};
+      if (turnstileSiteKey && turnstileToken) {
+        payload.turnstileToken = turnstileToken;
+      }
       const res = await fetch('/api/chat/session', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({}),
+        credentials: 'same-origin',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Requested-With': 'portfolio-assistant',
+        },
+        body: JSON.stringify(payload),
       });
-      if (!res.ok) return null;
-      const data = (await res.json()) as { token: string; role: 'visitor' | 'support_admin' };
+      const data = (await res.json()) as {
+        token?: string;
+        role?: 'visitor' | 'support_admin';
+        expiresAt?: number;
+        error?: string;
+      };
+      if (!res.ok || !data.token) {
+        return {
+          token: null,
+          error: data.error ?? 'Could not start a chat session right now.',
+        };
+      }
       setSessionToken(data.token);
-      setRole(data.role);
-      return data.token;
+      setTokenExpiresAt(data.expiresAt ?? Date.now() + 1000 * 60 * 14);
+      setTurnstileToken(null);
+      if (data.role === 'visitor' && role !== 'support_admin') {
+        setRole('visitor');
+      }
+      return { token: data.token };
     } catch {
-      return null;
+      return { token: null, error: 'Connection interrupted while starting chat session.' };
     }
+  }
+
+  async function postChatRequest(
+    trimmed: string,
+    nextHistory: { role: 'user' | 'assistant'; content: string }[],
+    token: string | null
+  ) {
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+      'X-Requested-With': 'portfolio-assistant',
+    };
+    if (token) {
+      headers.Authorization = `Bearer ${token}`;
+    }
+
+    return fetch('/api/chat', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers,
+      body: JSON.stringify({ message: trimmed, history: nextHistory }),
+    });
   }
 
   async function sendMessage(rawText: string) {
@@ -188,35 +390,52 @@ export function PortfolioChatbot() {
     setSending(true);
 
     try {
-      const token = await ensureSession();
-      const headers: Record<string, string> = {
-        'Content-Type': 'application/json',
-      };
-      if (token) {
-        headers.Authorization = `Bearer ${token}`;
+      let sessionResult = await ensureSession(false);
+      if (!sessionResult.token && role !== 'support_admin') {
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `e_${Date.now()}`,
+            role: 'assistant',
+            content:
+              sessionResult.error ??
+              'Unable to start a chat session. Please refresh and try again.',
+          },
+        ]);
+        return;
       }
 
-      const res = await fetch('/api/chat', {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({ message: trimmed, history: nextHistory }),
-      });
+      let res = await postChatRequest(trimmed, nextHistory, sessionResult.token);
+
+      // Refresh expired short-lived HMAC session token once cleanly
+      if (res.status === 401 && role !== 'support_admin') {
+        sessionResult = await ensureSession(true);
+        if (sessionResult.token) {
+          res = await postChatRequest(trimmed, nextHistory, sessionResult.token);
+        } else if (sessionResult.error) {
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: `e_${Date.now()}`,
+              role: 'assistant',
+              content: sessionResult.error!,
+            },
+          ]);
+          return;
+        }
+      }
 
       const data = (await res.json()) as {
         reply?: string;
         error?: string;
         sources?: ChatSource[];
         guardrailNote?: string;
-        sessionToken?: string;
         role?: 'visitor' | 'support_admin';
         toolResult?: {
           approval?: PendingApprovalUI;
         };
       };
 
-      if (data.sessionToken) {
-        setSessionToken(data.sessionToken);
-      }
       if (data.role) {
         setRole(data.role);
       }
@@ -255,18 +474,19 @@ export function PortfolioChatbot() {
       ]);
     } finally {
       setSending(false);
+      window.setTimeout(() => inputRef.current?.focus(), 60);
     }
   }
 
   async function handleApproval(approvalId: string, decision: 'approve' | 'reject') {
-    if (!sessionToken || approvalBusyId) return;
+    if (role !== 'support_admin' || approvalBusyId) return;
     setApprovalBusyId(approvalId);
     try {
       const res = await fetch('/api/chat/approve', {
         method: 'POST',
+        credentials: 'same-origin',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${sessionToken}`,
           'X-Requested-With': 'portfolio-assistant',
         },
         body: JSON.stringify({ approvalId, decision }),
@@ -317,26 +537,27 @@ export function PortfolioChatbot() {
     try {
       const headers: Record<string, string> = {
         'Content-Type': 'application/json',
+        'X-Requested-With': 'portfolio-assistant',
       };
       if (sessionToken) {
         headers.Authorization = `Bearer ${sessionToken}`;
       }
       const res = await fetch('/api/chat/session', {
         method: 'POST',
+        credentials: 'same-origin',
         headers,
         body: JSON.stringify({ passcode: passcode.trim() }),
       });
       const data = (await res.json()) as {
-        token?: string;
         role?: 'visitor' | 'support_admin';
+        verifiedVia?: string;
         error?: string;
       };
-      if (!res.ok || !data.token) {
+      if (!res.ok || data.role !== 'support_admin') {
         setUnlockError(data.error ?? 'Verification failed.');
         return;
       }
-      setSessionToken(data.token);
-      setRole(data.role ?? 'support_admin');
+      setRole('support_admin');
       setPasscode('');
       setShowUnlock(false);
       setMessages((prev) => [
@@ -345,7 +566,7 @@ export function PortfolioChatbot() {
           id: `auth_${Date.now()}`,
           role: 'assistant',
           content:
-            'Support access verified for this session. Order lookups and human-approved refund requests are now enabled.',
+            'Support access verified in an HttpOnly session cookie. Order lookups and human-approved refund requests are now enabled.',
         },
       ]);
     } catch {
@@ -353,6 +574,29 @@ export function PortfolioChatbot() {
     } finally {
       setUnlockLoading(false);
     }
+  }
+
+  async function handleLogoutSupport() {
+    try {
+      await fetch('/api/chat/logout', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'X-Requested-With': 'portfolio-assistant' },
+      });
+    } catch {
+      // Clear local UI state regardless
+    }
+    setRole('visitor');
+    setSessionToken(null);
+    setTokenExpiresAt(0);
+    setMessages((prev) => [
+      ...prev,
+      {
+        id: `logout_${Date.now()}`,
+        role: 'assistant',
+        content: 'Support session ended and revoked.',
+      },
+    ]);
   }
 
   function handleSubmit(event: FormEvent) {
@@ -399,26 +643,30 @@ export function PortfolioChatbot() {
             </div>
 
             <div className="flex items-center gap-1 shrink-0">
-              <button
-                type="button"
-                onClick={() => {
-                  setShowUnlock((prev) => !prev);
-                  setUnlockError('');
-                }}
-                aria-label="Support access verification"
-                title={role === 'support_admin' ? 'Support access verified' : 'Unlock support access'}
-                className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors ${
-                  role === 'support_admin'
-                    ? 'border-[#26A641]/60 bg-[#0E4429] text-[#39D353]'
-                    : 'border-transparent text-[#8B949E] hover:border-[#30363D] hover:text-[#E6EDF3]'
-                }`}
-              >
-                {role === 'support_admin' ? (
-                  <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                ) : (
+              {role === 'support_admin' ? (
+                <button
+                  type="button"
+                  onClick={() => void handleLogoutSupport()}
+                  aria-label="Sign out of support access"
+                  title="End support session"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#26A641]/60 bg-[#0E4429] text-[#39D353] transition-colors hover:border-[#39D353]"
+                >
+                  <LogOut className="h-4 w-4" aria-hidden="true" />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowUnlock((prev) => !prev);
+                    setUnlockError('');
+                  }}
+                  aria-label="Support access verification"
+                  title="Unlock support access"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-transparent text-[#8B949E] transition-colors hover:border-[#30363D] hover:text-[#E6EDF3]"
+                >
                   <Lock className="h-4 w-4" aria-hidden="true" />
-                )}
-              </button>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={handleReset}
@@ -450,28 +698,40 @@ export function PortfolioChatbot() {
               >
                 Support passcode (for order lookups &amp; refund approvals)
               </label>
-              <div className="flex items-center gap-2">
-                <input
-                  id="support-passcode"
-                  type="password"
-                  value={passcode}
-                  onChange={(e) => setPasscode(e.target.value)}
-                  placeholder="Enter passcode"
-                  autoComplete="off"
-                  className="min-h-[36px] flex-1 rounded-lg border border-[#30363D] bg-[#161B22] px-3 text-xs text-[#E6EDF3] placeholder:text-[#6E7681] focus:border-[#39D353] focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  disabled={unlockLoading || !passcode.trim()}
-                  className="min-h-[36px] rounded-lg bg-[#26A641] px-3 text-xs font-semibold text-[#0D1117] whitespace-nowrap disabled:opacity-50 hover:bg-[#39D353]"
-                >
-                  {unlockLoading ? 'Checking…' : 'Verify'}
-                </button>
-              </div>
+              {adminUnlockAvailable ? (
+                <div className="flex items-center gap-2">
+                  <input
+                    id="support-passcode"
+                    type="password"
+                    value={passcode}
+                    onChange={(e) => setPasscode(e.target.value)}
+                    placeholder="Enter passcode"
+                    autoComplete="off"
+                    className="min-h-[36px] flex-1 rounded-lg border border-[#30363D] bg-[#161B22] px-3 text-xs text-[#E6EDF3] placeholder:text-[#6E7681] focus:border-[#39D353] focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    disabled={unlockLoading || !passcode.trim()}
+                    className="min-h-[36px] rounded-lg bg-[#26A641] px-3 text-xs font-semibold text-[#0D1117] whitespace-nowrap disabled:opacity-50 hover:bg-[#39D353]"
+                  >
+                    {unlockLoading ? 'Checking…' : 'Verify'}
+                  </button>
+                </div>
+              ) : (
+                <p className="text-[11px] text-[#8B949E]">
+                  Support passcode is not configured on this server. Set ASSISTANT_ADMIN_PASSCODE to enable verified support access.
+                </p>
+              )}
               {unlockError && (
                 <p className="text-[11px] text-[#F87171]">{unlockError}</p>
               )}
             </form>
+          )}
+
+          {turnstileSiteKey && !sessionToken && role !== 'support_admin' && (
+            <div className="flex justify-center border-b border-[#21262D] bg-[#0B0F14] px-3 py-2">
+              <div ref={turnstileRef} />
+            </div>
           )}
 
           <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3.5">

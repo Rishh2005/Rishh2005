@@ -14,9 +14,25 @@ Passionate AI developer and technology enthusiast with a strong foundation in ma
 - Expanding my knowledge in: Advanced ML Architectures, Cloud Computing & System Design
 - Interested in: Deep Learning, Computer Vision, NLP & Generative AI
 - Open to collaborate on: Innovative AI projects, open-source initiatives & hackathons
-- Reach me at: [omgrishhgmail.com](mailto:omgrishh@gmail.com)
+- Reach me at: [omgrishh@gmail.com](mailto:omgrishh@gmail.com)
 - Fun fact: Night owl who believes the best code is written after midnight!
 - Motto: "Turning Coffee into Code and Data into Intelligence"
+<br />
+
+## Live Deployed Applications
+
+| Project | Stack | Links |
+| :--- | :--- | :--- |
+| **Gracias Living** — Living management OS | TypeScript · Vercel | [Live App](https://gracias-living-management-system.vercel.app) · [Source](https://github.com/Rishh2005/Gracias-Living-Management-System-) |
+| **HealthConnect** — Healthcare management system | TypeScript · React · Vercel | [Live App](https://healthconnect-3.vercel.app) · [Source](https://github.com/Rishh2005/Healthconnect-system) |
+| **Candidate Screener** — Automated hiring &amp; assessment | Python · Flask · ML · Streamlit | [Live App](https://candidate-screener.streamlit.app/) · [Source](https://github.com/Rishh2005/Candidate-Screener) |
+| **MediCard** — Cross-border AI healthcare &amp; FHIR identity | TypeScript · AI · Netlify | [Live App](https://medixcard.netlify.app) · [Source](https://github.com/Rishh2005/Medicard) |
+| **Veera Fragrances** — Modern fragrance storefront | Web · Vercel | [Live App](https://veera-xi.vercel.app) |
+| **Paryati** — Slow journeys through Indian culture | React · Lovable | [Live App](https://paryati.lovable.app) |
+| **Pixel Dash** — Retro side-scrolling platformer game | Web Game · Lovable | [Live App](https://make-playable-worlds.lovable.app) |
+| **Paper Throw** — Corporate arcade web game | HTML · JS · Netlify | [Live App](https://corporate-trash.netlify.app/) · [Source](https://github.com/Rishh2005/Paper-Throw) |
+| **KidRove** — AI &amp; robotics workshop platform | TypeScript · Web · Vercel | [Live App](https://internship-task-eight-orpin.vercel.app/) · [Source](https://github.com/Rishh2005/Kid-Drove-Redesign-task) |
+| **Flower For You** — Interactive generative botanical app | TypeScript · Canvas · Vercel | [Live App](https://flower-wand-garden-main.vercel.app/) · [Source](https://github.com/Rishh2005/Flower-For-You) |
 
 <br />
 Tech Stack

@@ -6,11 +6,12 @@ import {
   STAT_CARDS,
   type StatCardAsset,
 } from '../data/profileData';
-import type { GitHubRepo, LanguageShare } from '../hooks/useGitHubData';
+import type { GitHubRepo, LanguageShare, LeetCodeStats } from '../hooks/useGitHubData';
 import { Reveal } from './Reveal';
 
 interface ProjectsAndActivityProps {
   repos: GitHubRepo[];
+  leetcode: LeetCodeStats;
   languageShares: LanguageShare[];
   loading: boolean;
   error: string | null;
@@ -97,6 +98,7 @@ function ResilientStatImage({ card }: { card: StatCardAsset }) {
 
 export function ProjectsAndActivity({
   repos,
+  leetcode,
   languageShares,
   loading,
   error,
@@ -150,7 +152,7 @@ export function ProjectsAndActivity({
   const leetCodeCard: StatCardAsset = {
     id: 'leetcode',
     title: `LeetCode — @${PROFILE.leetcodeUsername}`,
-    subtitle: `${LEETCODE_SNAPSHOT.total} solved (${LEETCODE_SNAPSHOT.easy} Easy · ${LEETCODE_SNAPSHOT.medium} Medium · ${LEETCODE_SNAPSHOT.hard} Hard)`,
+    subtitle: `${leetcode.total} solved (${leetcode.easy} Easy · ${leetcode.medium} Medium · ${leetcode.hard} Hard)`,
     imageUrl: LEETCODE_SNAPSHOT.cardUrl,
     href: PROFILE.leetcodeUrl,
   };

@@ -5,14 +5,14 @@ import { AnimatedCounter } from './AnimatedCounter';
 import { Magnetic } from './MagneticButton';
 import {
   GITHUB_GREENS,
-  LEETCODE_SNAPSHOT,
   PROFILE,
   SOCIAL_LINKS,
 } from '../data/profileData';
-import type { GitHubUser } from '../hooks/useGitHubData';
+import type { GitHubUser, LeetCodeStats } from '../hooks/useGitHubData';
 
 interface HeroProps {
   user: GitHubUser | null;
+  leetcode: LeetCodeStats;
   totalStars: number;
   loading: boolean;
 }
@@ -38,7 +38,7 @@ function getCellLevel(baseLevel: number, index: number, hoveredIndex: number | n
   return baseLevel;
 }
 
-export function Hero({ user, totalStars, loading }: HeroProps) {
+export function Hero({ user, leetcode, totalStars, loading }: HeroProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const matrixRef = useRef<HTMLDivElement>(null);
   const [hoveredCell, setHoveredCell] = useState<number | null>(null);
@@ -50,6 +50,7 @@ export function Hero({ user, totalStars, loading }: HeroProps) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const cells = matrix.querySelectorAll('.matrix-cell');
+    if (cells.length === 0) return;
     const anim = animate(cells, {
       scale: [0.35, 1],
       opacity: [0, 1],
@@ -95,7 +96,7 @@ export function Hero({ user, totalStars, loading }: HeroProps) {
     }
   }
 
-  const repoCount = user?.public_repos ?? 41;
+  const repoCount = user?.public_repos ?? 43;
   const activeHex =
     hoveredCell !== null
       ? GITHUB_GREENS[CONTRIBUTION_PATTERN[hoveredCell]].hex
@@ -250,7 +251,7 @@ export function Hero({ user, totalStars, loading }: HeroProps) {
               <div className="space-y-1 text-sm leading-relaxed text-[#C9D1D9]">
                 <p>Top 2 National · AI Agent Track (5,000+ peers)</p>
                 <p className="text-[#8B949E]">
-                  LeetCode @{PROFILE.leetcodeUsername} · {LEETCODE_SNAPSHOT.total} solved
+                  LeetCode @{PROFILE.leetcodeUsername} · {leetcode.total} solved
                 </p>
               </div>
 
@@ -318,10 +319,10 @@ export function Hero({ user, totalStars, loading }: HeroProps) {
             LeetCode Solved
           </p>
           <p className="font-display text-2xl font-bold tracking-tight text-[#E6EDF3] transition-colors group-hover:text-[#39D353] tabular-nums sm:text-3xl">
-            <AnimatedCounter value={LEETCODE_SNAPSHOT.total} />
+            <AnimatedCounter value={leetcode.total} />
           </p>
           <p className="text-xs leading-snug text-[#6E7681]">
-            {LEETCODE_SNAPSHOT.easy}E · {LEETCODE_SNAPSHOT.medium}M · {LEETCODE_SNAPSHOT.hard}H
+            {leetcode.easy}E · {leetcode.medium}M · {leetcode.hard}H
           </p>
         </div>
       </div>

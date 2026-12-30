@@ -16,7 +16,7 @@ import { PROFILE, SOCIAL_LINKS } from './data/profileData';
 import { useGitHubData } from './hooks/useGitHubData';
 
 export function App() {
-  const { user, repos, languageShares, totalStars, loading, error, retry } =
+  const { user, repos, leetcode, languageShares, totalStars, loading, error, retry } =
     useGitHubData(PROFILE.username);
 
   return (
@@ -30,7 +30,7 @@ export function App() {
       <Header />
 
       <main>
-        <Hero user={user} totalStars={totalStars} loading={loading} />
+        <Hero user={user} leetcode={leetcode} totalStars={totalStars} loading={loading} />
         <MarqueeRibbon />
         <ExperienceSection />
         <FeaturedProjectsSection repos={repos} />
@@ -39,6 +39,7 @@ export function App() {
         <EducationHonorsSection />
         <ProjectsAndActivity
           repos={repos}
+          leetcode={leetcode}
           languageShares={languageShares}
           loading={loading}
           error={error}

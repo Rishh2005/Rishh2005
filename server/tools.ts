@@ -301,3 +301,19 @@ export function getTicketForSession(ticketId: string, session: AuthSession): Tic
   }
   return null;
 }
+
+export function listTicketsForSession(session: AuthSession): Omit<TicketRecord, 'ownerSessionId'>[] {
+  const results: Omit<TicketRecord, 'ownerSessionId'>[] = [];
+  for (const record of tickets.values()) {
+    if (session.role === 'support_admin' || record.ownerSessionId === session.sessionId) {
+      results.push({
+        ticketId: record.ticketId,
+        subject: record.subject,
+        summary: record.summary,
+        status: record.status,
+        createdAt: record.createdAt,
+      });
+    }
+  }
+  return results.slice(-5).reverse();
+}

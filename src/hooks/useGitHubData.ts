@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { LEETCODE_SNAPSHOT } from '../data/profileData';
 
 export interface GitHubUser {
   login: string;
@@ -28,6 +29,14 @@ export interface GitHubRepo {
   topics?: string[];
 }
 
+export interface LeetCodeStats {
+  total: number;
+  easy: number;
+  medium: number;
+  hard: number;
+  live: boolean;
+}
+
 export interface LanguageShare {
   language: string;
   count: number;
@@ -37,6 +46,7 @@ export interface LanguageShare {
 interface GitHubState {
   user: GitHubUser | null;
   repos: GitHubRepo[];
+  leetcode: LeetCodeStats;
   languageShares: LanguageShare[];
   totalStars: number;
   loading: boolean;
@@ -44,9 +54,18 @@ interface GitHubState {
   retry: () => void;
 }
 
+const FALLBACK_LEETCODE: LeetCodeStats = {
+  total: LEETCODE_SNAPSHOT.total,
+  easy: LEETCODE_SNAPSHOT.easy,
+  medium: LEETCODE_SNAPSHOT.medium,
+  hard: LEETCODE_SNAPSHOT.hard,
+  live: false,
+};
+
 export function useGitHubData(username: string): GitHubState {
   const [user, setUser] = useState<GitHubUser | null>(null);
   const [repos, setRepos] = useState<GitHubRepo[]>([]);
+  const [leetcode, setLeetcode] = useState<LeetCodeStats>(FALLBACK_LEETCODE);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -57,6 +76,38 @@ export function useGitHubData(username: string): GitHubState {
     async function fetchProfile() {
       setLoading(true);
       setError(null);
+
+      // 1. Prefer server-side cached live stats endpoint (includes live LeetCode GraphQL)
+      try {
+        const refreshParam = attempt > 0 ? '?refresh=1' : '';
+        const liveRes = await fetch(`/api/stats/live${refreshParam}`, {
+          signal: controller.signal,
+        });
+        if (liveRes.ok) {
+          const liveData = (await liveRes.json()) as {
+            user: GitHubUser | null;
+            repos: GitHubRepo[];
+            leetcode?: LeetCodeStats;
+          };
+          if (liveData.user || (Array.isArray(liveData.repos) && liveData.repos.length > 0)) {
+            setUser(liveData.user);
+            setRepos(Array.isArray(liveData.repos) ? liveData.repos : []);
+            if (liveData.leetcode && liveData.leetcode.total > 0) {
+              setLeetcode(liveData.leetcode);
+            }
+            setLoading(false);
+            return;
+          }
+          if (liveData.leetcode && liveData.leetcode.total > 0) {
+            setLeetcode(liveData.leetcode);
+          }
+        }
+      } catch (err) {
+        if ((err as Error).name === 'AbortError') return;
+        // Fall through to direct GitHub fetch for static deployments
+      }
+
+      // 2. Fallback direct fetch (GitHub public API)
       try {
         const [userRes, reposRes] = await Promise.all([
           fetch(`https://api.github.com/users/${username}`, {
@@ -138,6 +189,7 @@ export function useGitHubData(username: string): GitHubState {
   return {
     user,
     repos,
+    leetcode,
     languageShares,
     totalStars,
     loading,

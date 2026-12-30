@@ -82,9 +82,9 @@ export const KNOWLEDGE_BASE: KnowledgeDoc[] = [
     id: 'honors-certs',
     title: 'Honors, Hackathons & Certifications',
     category: 'Credentials',
-    keywords: ['honors', 'awards', 'hackathons', '40+', 'sih', 'smart india', 'ey techathon', 'algorand', 'blockchain', 'code with bugs', 'certifications', 'ibm', 'cisco', 'microsoft', 'google', 'leetcode', '77'],
+    keywords: ['honors', 'awards', 'hackathons', '40+', 'sih', 'smart india', 'ey techathon', 'algorand', 'blockchain', 'code with bugs', 'certifications', 'ibm', 'cisco', 'microsoft', 'google', 'leetcode', '86'],
     content:
-      'Honors & Leadership: Top 2 National Rank in GSSoC 2026 AI Agent Track (5,000 participants). Participated in 40+ national hackathons as Team Lead of "Code With Bugs". Finalist in Internal Smart India Hackathon (SIH) & EY Techathon. Global Semi-Finalist in Algorand Blockchain Competition. Certifications: Generative AI (Microsoft & LinkedIn Career Essentials; Google Gen AI Academy), Neural Networks & Machine Learning (IBM), Python Essentials 1 & 2 (Cisco). LeetCode (@Rishabh1913): 77 problems solved (50 Easy, 19 Medium, 8 Hard).',
+      'Honors & Leadership: Top 2 National Rank in GSSoC 2026 AI Agent Track (5,000 participants). Participated in 40+ national hackathons as Team Lead of "Code With Bugs". Finalist in Internal Smart India Hackathon (SIH) & EY Techathon. Global Semi-Finalist in Algorand Blockchain Competition. Certifications: Generative AI (Microsoft & LinkedIn Career Essentials; Google Gen AI Academy), Neural Networks & Machine Learning (IBM), Python Essentials 1 & 2 (Cisco). LeetCode (@Rishabh1913): 86 problems solved (54 Easy, 22 Medium, 10 Hard). GitHub (@Rishh2005): 43 public repositories.',
   },
   {
     id: 'skills',
@@ -107,9 +107,9 @@ export const KNOWLEDGE_BASE: KnowledgeDoc[] = [
     id: 'projects-live',
     title: 'Live Deployed Web Applications',
     category: 'Projects',
-    keywords: ['live', 'deployed', 'apps', 'healthconnect', 'veera', 'fragrances', 'paryati', 'pixel dash', 'paper throw', 'kidrove', 'flower for you', 'vercel', 'netlify', 'lovable', 'demo'],
+    keywords: ['live', 'deployed', 'apps', 'healthconnect', 'gracias', 'living', 'veera', 'fragrances', 'paryati', 'pixel dash', 'paper throw', 'kidrove', 'flower for you', 'vercel', 'netlify', 'lovable', 'demo'],
     content:
-      '9 Live Working Projects: HealthConnect (healthcare management, https://healthconnect-3.vercel.app), Candidate Screener (automated hiring, https://candidate-screener.streamlit.app/), MediCard (cross-border FHIR health identity, https://medixcard.netlify.app), Veera Fragrances (e-commerce storefront, https://veera-xi.vercel.app), Paryati (Indian cultural travel, https://paryati.lovable.app), Pixel Dash (retro platformer game, https://make-playable-worlds.lovable.app), Paper Throw (arcade web game, https://corporate-trash.netlify.app/), KidRove (AI & robotics workshop platform, https://internship-task-eight-orpin.vercel.app/), Flower For You (interactive generative botanical canvas, https://flower-wand-garden-main.vercel.app/).',
+      '10 Live Working Projects: HealthConnect (healthcare management, https://healthconnect-3.vercel.app), Candidate Screener (automated hiring, https://candidate-screener.streamlit.app/), MediCard (cross-border FHIR health identity, https://medixcard.netlify.app), Veera Fragrances (e-commerce storefront, https://veera-xi.vercel.app), Paryati (Indian cultural travel, https://paryati.lovable.app), Pixel Dash (retro platformer game, https://make-playable-worlds.lovable.app), Paper Throw (arcade web game, https://corporate-trash.netlify.app/), KidRove (AI & robotics workshop platform, https://internship-task-eight-orpin.vercel.app/), Flower For You (interactive generative botanical canvas, https://flower-wand-garden-main.vercel.app/), Gracias Living (living management OS, https://gracias-living-management-system.vercel.app).',
     url: 'https://rishh2005.vercel.app/#live-reel',
   },
   {
@@ -127,6 +127,7 @@ const STOP_WORDS = new Set([
   'for', 'with', 'about', 'me', 'tell', 'what', 'how', 'does', 'did', 'can',
   'you', 'your', 'his', 'him', 'are', 'was', 'were', 'has', 'have', 'this',
   'that', 'from', 'by', 'it', 'be', 'do', 'any', 'all', 'please', 'give',
+  'hi', 'hey', 'hello', 'yo', 'namaste', 'greetings',
 ]);
 
 function tokenize(text: string): string[] {
@@ -137,12 +138,27 @@ function tokenize(text: string): string[] {
     .filter((token) => token.length >= 2 && !STOP_WORDS.has(token));
 }
 
+function escapeRegExp(str: string): string {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function matchesToken(text: string, token: string): boolean {
+  if (token.length <= 3) {
+    return new RegExp(`(?:^|[^a-z0-9])${escapeRegExp(token)}(?:[^a-z0-9]|$)`, 'i').test(text);
+  }
+  return text.includes(token);
+}
+
 export function retrieveContext(query: string, topK = 4): RetrievedDoc[] {
   const lowerQuery = query.toLowerCase();
   const tokens = tokenize(query);
   if (tokens.length === 0) {
     return [{ doc: KNOWLEDGE_BASE[0], score: 1 }];
   }
+
+  const wantsAllInternships =
+    /\b(internship|internships|experience|work history|roles|companies)\b/.test(lowerQuery) &&
+    /\b(all|every|6|six|list|summarize|summary|overview|show|what are)\b/.test(lowerQuery);
 
   const scored: RetrievedDoc[] = KNOWLEDGE_BASE.map((doc) => {
     const titleLower = doc.title.toLowerCase();
@@ -156,16 +172,22 @@ export function retrieveContext(query: string, topK = 4): RetrievedDoc[] {
     }
 
     for (const token of tokens) {
-      if (titleLower.includes(token)) score += 2.2;
-      if (doc.keywords.some((kw) => kw.includes(token))) score += 1.8;
-      if (contentLower.includes(token)) score += 1;
+      if (matchesToken(titleLower, token)) score += 2.2;
+      if (doc.keywords.some((kw) => matchesToken(kw, token))) score += 1.8;
+      if (matchesToken(contentLower, token)) score += 1;
+    }
+
+    if (wantsAllInternships && doc.id.startsWith('exp-')) {
+      score += 6;
     }
 
     return { doc, score };
   });
 
+  const effectiveLimit = wantsAllInternships ? Math.max(topK, 6) : topK;
+
   return scored
     .filter((entry) => entry.score > 0)
     .sort((a, b) => b.score - a.score)
-    .slice(0, topK);
+    .slice(0, effectiveLimit);
 }
