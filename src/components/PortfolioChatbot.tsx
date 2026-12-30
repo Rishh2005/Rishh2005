@@ -10,6 +10,7 @@ import {
   Send,
   X,
 } from 'lucide-react';
+import { answerFromPortfolioOffline } from '../data/chatFallback';
 
 interface ChatSource {
   id: string;
@@ -305,9 +306,21 @@ export function PortfolioChatbot() {
     };
   }, [open, turnstileSiteKey, sessionToken]);
 
+  async function readJsonSafely<T>(res: Response): Promise<T | null> {
+    const contentType = res.headers.get('content-type') ?? '';
+    if (!contentType.toLowerCase().includes('application/json')) {
+      return null;
+    }
+    try {
+      return (await res.json()) as T;
+    } catch {
+      return null;
+    }
+  }
+
   async function ensureSession(
     forceRefresh = false
-  ): Promise<{ token: string | null; error?: string }> {
+  ): Promise<{ token: string | null; error?: string; apiUnavailable?: boolean }> {
     if (!forceRefresh && sessionToken && tokenExpiresAt > Date.now() + 30_000) {
       return { token: sessionToken };
     }
@@ -325,12 +338,18 @@ export function PortfolioChatbot() {
         },
         body: JSON.stringify(payload),
       });
-      const data = (await res.json()) as {
+      const data = await readJsonSafely<{
         token?: string;
         role?: 'visitor' | 'support_admin';
         expiresAt?: number;
         error?: string;
-      };
+      }>(res);
+
+      // Static deployments return 404/405 or plain text/HTML when /api/* is absent.
+      if (res.status === 404 || res.status === 405 || !data) {
+        return { token: null, apiUnavailable: true };
+      }
+
       if (!res.ok || !data.token) {
         return {
           token: null,
@@ -345,7 +364,7 @@ export function PortfolioChatbot() {
       }
       return { token: data.token };
     } catch {
-      return { token: null, error: 'Connection interrupted while starting chat session.' };
+      return { token: null, apiUnavailable: true };
     }
   }
 
@@ -391,6 +410,21 @@ export function PortfolioChatbot() {
 
     try {
       let sessionResult = await ensureSession(false);
+      if (sessionResult.apiUnavailable && role !== 'support_admin') {
+        const offline = answerFromPortfolioOffline(trimmed);
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `a_${Date.now()}`,
+            role: 'assistant',
+            content: offline.reply,
+            sources: offline.sources,
+            guardrailNote: offline.guardrailNote,
+          },
+        ]);
+        return;
+      }
+
       if (!sessionResult.token && role !== 'support_admin') {
         setMessages((prev) => [
           ...prev,
@@ -410,6 +444,20 @@ export function PortfolioChatbot() {
       // Refresh expired short-lived HMAC session token once cleanly
       if (res.status === 401 && role !== 'support_admin') {
         sessionResult = await ensureSession(true);
+        if (sessionResult.apiUnavailable) {
+          const offline = answerFromPortfolioOffline(trimmed);
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: `a_${Date.now()}`,
+              role: 'assistant',
+              content: offline.reply,
+              sources: offline.sources,
+              guardrailNote: offline.guardrailNote,
+            },
+          ]);
+          return;
+        }
         if (sessionResult.token) {
           res = await postChatRequest(trimmed, nextHistory, sessionResult.token);
         } else if (sessionResult.error) {
@@ -425,7 +473,7 @@ export function PortfolioChatbot() {
         }
       }
 
-      const data = (await res.json()) as {
+      const data = await readJsonSafely<{
         reply?: string;
         error?: string;
         sources?: ChatSource[];
@@ -434,7 +482,22 @@ export function PortfolioChatbot() {
         toolResult?: {
           approval?: PendingApprovalUI;
         };
-      };
+      }>(res);
+
+      if (res.status === 404 || res.status === 405 || !data) {
+        const offline = answerFromPortfolioOffline(trimmed);
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `a_${Date.now()}`,
+            role: 'assistant',
+            content: offline.reply,
+            sources: offline.sources,
+            guardrailNote: offline.guardrailNote,
+          },
+        ]);
+        return;
+      }
 
       if (data.role) {
         setRole(data.role);
@@ -464,12 +527,15 @@ export function PortfolioChatbot() {
         },
       ]);
     } catch {
+      const offline = answerFromPortfolioOffline(trimmed);
       setMessages((prev) => [
         ...prev,
         {
-          id: `e_${Date.now()}`,
+          id: `a_${Date.now()}`,
           role: 'assistant',
-          content: 'Connection interrupted. Please try sending your message again.',
+          content: offline.reply,
+          sources: offline.sources,
+          guardrailNote: offline.guardrailNote,
         },
       ]);
     } finally {
@@ -491,7 +557,7 @@ export function PortfolioChatbot() {
         },
         body: JSON.stringify({ approvalId, decision }),
       });
-      const data = (await res.json()) as { ok?: boolean; message?: string; error?: string };
+      const data = await readJsonSafely<{ ok?: boolean; message?: string; error?: string }>(res);
 
       setMessages((prev) =>
         prev.map((msg) =>
@@ -512,7 +578,7 @@ export function PortfolioChatbot() {
         {
           id: `ap_${Date.now()}`,
           role: 'assistant',
-          content: data.message ?? data.error ?? 'Approval decision recorded.',
+          content: data?.message ?? data?.error ?? 'Approval server is unavailable on this host.',
         },
       ]);
     } catch {
@@ -548,11 +614,15 @@ export function PortfolioChatbot() {
         headers,
         body: JSON.stringify({ passcode: passcode.trim() }),
       });
-      const data = (await res.json()) as {
+      const data = await readJsonSafely<{
         role?: 'visitor' | 'support_admin';
         verifiedVia?: string;
         error?: string;
-      };
+      }>(res);
+      if (res.status === 404 || res.status === 405 || !data) {
+        setUnlockError('Support verification requires the live API server (deploy api/index.ts on Vercel).');
+        return;
+      }
       if (!res.ok || data.role !== 'support_admin') {
         setUnlockError(data.error ?? 'Verification failed.');
         return;

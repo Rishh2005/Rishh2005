@@ -121,14 +121,17 @@ function PosterScreen({
 function LiveScreenCard({
   project,
   repoStars,
+  shouldMountFrame,
   onSelect,
 }: {
   project: LiveProject;
   repoStars: number | null;
+  shouldMountFrame: boolean;
   onSelect: () => void;
 }) {
   const [loaded, setLoaded] = useState(false);
-  const isPoster = project.previewMode === 'poster';
+  const [failed, setFailed] = useState(false);
+  const isPoster = project.previewMode === 'poster' || failed;
 
   return (
     <article className="group flex w-[278px] shrink-0 flex-col overflow-hidden rounded-xl border border-[#30363D] bg-[#161B22] transition-colors duration-200 hover:border-[#39D353] sm:w-[330px] md:w-[390px]">
@@ -150,7 +153,7 @@ function LiveScreenCard({
         aria-label={`Open preview of ${project.title}`}
         className="relative h-[156px] w-full overflow-hidden bg-[#0D1117] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#39D353] sm:h-[186px] md:h-[219px]"
       >
-        {isPoster ? (
+        {isPoster || !shouldMountFrame ? (
           <PosterScreen project={project} compact />
         ) : (
           <>
@@ -172,6 +175,7 @@ function LiveScreenCard({
               sandbox="allow-scripts allow-same-origin"
               referrerPolicy="no-referrer"
               onLoad={() => setLoaded(true)}
+              onError={() => setFailed(true)}
               tabIndex={-1}
               className={`pointer-events-none absolute top-0 left-0 h-[720px] w-[1280px] origin-top-left scale-[0.2172] border-0 bg-[#0D1117] transition-opacity duration-300 sm:scale-[0.2578] md:scale-[0.3047] ${
                 loaded ? 'opacity-100' : 'opacity-0'
@@ -223,6 +227,7 @@ function LiveScreenCard({
 }
 
 export function LiveProjectsReel({ repos = [] }: LiveProjectsReelProps) {
+  const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const leftSpoolRef = useRef<HTMLDivElement>(null);
   const rightSpoolRef = useRef<HTMLDivElement>(null);
@@ -238,8 +243,30 @@ export function LiveProjectsReel({ repos = [] }: LiveProjectsReelProps) {
   const [speed, setSpeed] = useState<DeckSpeed>(1);
   const [activeModalIndex, setActiveModalIndex] = useState<number | null>(null);
   const [modalLoaded, setModalLoaded] = useState(false);
+  const [shouldMountFrames, setShouldMountFrames] = useState(false);
 
   const effectivelyPlaying = isPlaying && !isHoverPaused && activeModalIndex === null;
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setShouldMountFrames(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldMountFrames(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '250px 0px' }
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -385,6 +412,7 @@ export function LiveProjectsReel({ repos = [] }: LiveProjectsReelProps) {
 
   return (
     <section
+      ref={sectionRef}
       id="live-reel"
       className="border-b border-[#21262D] bg-[#0B0F14] py-12 sm:py-16 lg:py-24"
     >
@@ -537,6 +565,7 @@ export function LiveProjectsReel({ repos = [] }: LiveProjectsReelProps) {
               key={`${project.id}-${index}`}
               project={project}
               repoStars={getStars(project.repoName)}
+              shouldMountFrame={shouldMountFrames}
               onSelect={() => setActiveModalIndex(index % LIVE_PROJECTS.length)}
             />
           ))}
