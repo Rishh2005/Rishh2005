@@ -135,7 +135,6 @@ alt="Contribution Activity Graph"
 />
 </a>
 
-
 <a href="https://leetcode.com/u/Rishabh1913/">
 <img
 width="82%"
